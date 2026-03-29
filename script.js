@@ -98,31 +98,40 @@ const JFApp = (() => {
     localStorage.setItem(key, JSON.stringify(value));
   }
 
+  const AUTH_KEYS = ["token", "userId", "userName", "userEmail", "userMobile", "userRole"];
+
+  function readAuthValue(key) {
+    return sessionStorage.getItem(key) || "";
+  }
+
   function getUser() {
-    const token = localStorage.getItem("token");
-    const id = localStorage.getItem("userId");
+    const token = readAuthValue("token");
+    const id = readAuthValue("userId");
     if (!token || !id) return null;
     return {
       token,
       id,
-      name: localStorage.getItem("userName") || "",
-      email: localStorage.getItem("userEmail") || "",
-      mobile: localStorage.getItem("userMobile") || "",
-      role: localStorage.getItem("userRole") || "customer"
+      name: readAuthValue("userName"),
+      email: readAuthValue("userEmail"),
+      mobile: readAuthValue("userMobile"),
+      role: readAuthValue("userRole") || "customer"
     };
   }
 
   function setUser({ token, user }) {
-    localStorage.setItem("token", token);
-    localStorage.setItem("userId", user._id);
-    localStorage.setItem("userName", user.name || "");
-    localStorage.setItem("userEmail", user.email || "");
-    localStorage.setItem("userMobile", user.mobile || "");
-    localStorage.setItem("userRole", user.role || "customer");
+    sessionStorage.setItem("token", token);
+    sessionStorage.setItem("userId", user._id);
+    sessionStorage.setItem("userName", user.name || "");
+    sessionStorage.setItem("userEmail", user.email || "");
+    sessionStorage.setItem("userMobile", user.mobile || "");
+    sessionStorage.setItem("userRole", user.role || "customer");
   }
 
   function clearUser() {
-    ["token", "userId", "userName", "userEmail", "userMobile", "userRole"].forEach((key) => localStorage.removeItem(key));
+    AUTH_KEYS.forEach((key) => {
+      sessionStorage.removeItem(key);
+      localStorage.removeItem(key);
+    });
   }
 
   function isAdmin() {
