@@ -35,6 +35,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const couponList = document.getElementById("adminCoupons");
   const analyticsGrid = document.getElementById("adminAnalytics");
   const topProductsList = document.getElementById("adminTopProducts");
+  const adminTabButtons = Array.from(document.querySelectorAll("[data-admin-tab]"));
+  const adminPanels = Array.from(document.querySelectorAll("[data-admin-panel]"));
   const formTitle = document.getElementById("adminFormTitle");
   const submitButton = document.getElementById("productSubmitButton");
   const cancelEditButton = document.getElementById("cancelEditButton");
@@ -59,11 +61,27 @@ document.addEventListener("DOMContentLoaded", async () => {
   let adminOrderPage = 1;
   let adminOrderPagination = null;
   let adminOrderSearchTimer = null;
+  let activeAdminPanel = "insights";
 
   document.getElementById("adminLogoutButton").addEventListener("click", () => {
     JFApp.clearUser();
     window.location.href = JFApp.pageUrl("login.html");
   });
+
+  function setActiveAdminPanel(panelName) {
+    activeAdminPanel = panelName;
+    adminPanels.forEach((panel) => {
+      panel.classList.toggle("hidden", panel.dataset.adminPanel !== panelName);
+    });
+    adminTabButtons.forEach((button) => {
+      const isActive = button.dataset.adminTab === panelName;
+      button.classList.toggle("btn-primary", isActive);
+      button.classList.toggle("btn-secondary", !isActive);
+    });
+    if (window.location.hash !== `#${panelName}`) {
+      window.location.hash = panelName;
+    }
+  }
 
   function parseImageUrls(value) {
     return String(value || "")
@@ -769,6 +787,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
+  adminTabButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setActiveAdminPanel(button.dataset.adminTab);
+    });
+  });
+
   adminPreviousPageButton.addEventListener("click", async () => {
     if (!adminPagination?.hasPreviousPage) return;
     adminPage -= 1;
@@ -811,6 +835,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   resetForm();
   resetCouponForm();
+  const requestedPanel = window.location.hash.replace("#", "");
+  if (["insights", "products", "orders", "coupons"].includes(requestedPanel)) {
+    setActiveAdminPanel(requestedPanel);
+  } else {
+    setActiveAdminPanel(activeAdminPanel);
+  }
   await loadAnalytics();
   await loadAdminFilterOptions();
   await loadProducts();

@@ -43,188 +43,211 @@
           <article class="account-card">
             <div class="section-head">
               <div>
-                <span class="section-kicker">Store overview</span>
-                <h2>Analytics</h2>
+                <span class="section-kicker">Control center</span>
+                <h2>Admin sections</h2>
               </div>
             </div>
-            <div id="adminAnalytics" class="account-grid"></div>
-            <div id="adminTopProducts" class="admin-products" style="margin-top:18px;"></div>
+            <div class="admin-tab-bar">
+              <button class="btn btn-primary admin-tab-button" type="button" data-admin-tab="insights">Insights</button>
+              <button class="btn btn-secondary admin-tab-button" type="button" data-admin-tab="products">Products</button>
+              <button class="btn btn-secondary admin-tab-button" type="button" data-admin-tab="orders">Orders</button>
+              <button class="btn btn-secondary admin-tab-button" type="button" data-admin-tab="coupons">Coupons</button>
+            </div>
           </article>
 
-          <div class="admin-layout">
-            <article class="account-card">
-              <h2 id="adminFormTitle">Add product</h2>
-              <form id="productForm" class="form-grid">
-                <input class="input" id="productName" type="text" placeholder="Product name" required>
-              <div class="form-split">
-                <input class="input" id="productPrice" type="number" min="0" placeholder="Current price" required>
-                <input class="input" id="productOriginalPrice" type="number" min="0" placeholder="Original price for sale highlight">
-              </div>
-              <div class="form-split">
-                <select class="select" id="productCategory" required>
-                  <option value="">Choose category</option>
-                  <option value="Sarees">Sarees</option>
-                  <option value="Jewellery">Jewellery</option>
-                  <option value="Kurtis">Kurtis</option>
-                  <option value="Lehengas">Lehengas</option>
-                  <option value="Gowns">Gowns</option>
-                  <option value="Accessories">Accessories</option>
-                </select>
-                <input class="input" id="productSize" type="text" placeholder="Size" value="Free Size">
-              </div>
-              <input class="input" id="productStockQty" type="number" min="0" placeholder="Stock quantity" value="10" required>
-              <textarea class="textarea" id="productImageUrls" placeholder="Optional image URLs, one per line"></textarea>
-              <input class="input" id="productImageFile" type="file" accept="image/*" multiple>
-              <p class="form-note">Upload up to 5 images from your laptop. Uploaded files go to Cloudinary, and only their URLs are stored in the database.</p>
-              <div id="productImagePreview" class="image-preview-grid"></div>
-                <textarea class="textarea" id="productDescription" placeholder="Product description"></textarea>
-                <label><input id="productAvailable" type="checkbox" checked> Available in store</label>
-                <label><input id="productFeatured" type="checkbox"> Featured product</label>
-                <div class="split-actions">
-                  <button class="btn btn-primary" type="submit" id="productSubmitButton">Save Product</button>
-                  <button class="btn btn-secondary hidden" type="button" id="cancelEditButton">Cancel Edit</button>
-                </div>
-              </form>
-              <div id="productStatus" class="status"></div>
-            </article>
-
+          <section class="admin-panel" data-admin-panel="insights">
             <article class="account-card">
               <div class="section-head">
                 <div>
-                  <span class="section-kicker">Current catalog</span>
-                  <h2>Products</h2>
+                  <span class="section-kicker">Store overview</span>
+                  <h2>Analytics</h2>
                 </div>
-                <button class="btn btn-secondary" id="exportProductsButton" type="button">Export Products CSV</button>
               </div>
-              <div id="exportProductsStatus" class="status"></div>
+              <div id="adminAnalytics" class="account-grid"></div>
+              <div id="adminTopProducts" class="admin-products" style="margin-top:18px;"></div>
+            </article>
+          </section>
+
+          <section class="admin-panel hidden" data-admin-panel="products">
+            <div class="admin-layout">
+              <article class="account-card">
+                <h2 id="adminFormTitle">Add product</h2>
+                <form id="productForm" class="form-grid">
+                  <input class="input" id="productName" type="text" placeholder="Product name" required>
+                  <div class="form-split">
+                    <input class="input" id="productPrice" type="number" min="0" placeholder="Current price" required>
+                    <input class="input" id="productOriginalPrice" type="number" min="0" placeholder="Original price for sale highlight">
+                  </div>
+                  <div class="form-split">
+                    <select class="select" id="productCategory" required>
+                      <option value="">Choose category</option>
+                      <option value="Sarees">Sarees</option>
+                      <option value="Jewellery">Jewellery</option>
+                      <option value="Kurtis">Kurtis</option>
+                      <option value="Lehengas">Lehengas</option>
+                      <option value="Gowns">Gowns</option>
+                      <option value="Accessories">Accessories</option>
+                    </select>
+                    <input class="input" id="productSize" type="text" placeholder="Size" value="Free Size">
+                  </div>
+                  <input class="input" id="productStockQty" type="number" min="0" placeholder="Stock quantity" value="10" required>
+                  <textarea class="textarea" id="productImageUrls" placeholder="Optional image URLs, one per line"></textarea>
+                  <input class="input" id="productImageFile" type="file" accept="image/*" multiple>
+                  <p class="form-note">Upload up to 5 images from your laptop. Uploaded files go to Cloudinary, and only their URLs are stored in the database.</p>
+                  <div id="productImagePreview" class="image-preview-grid"></div>
+                  <textarea class="textarea" id="productDescription" placeholder="Product description"></textarea>
+                  <label><input id="productAvailable" type="checkbox" checked> Available in store</label>
+                  <label><input id="productFeatured" type="checkbox"> Featured product</label>
+                  <div class="split-actions">
+                    <button class="btn btn-primary" type="submit" id="productSubmitButton">Save Product</button>
+                    <button class="btn btn-secondary hidden" type="button" id="cancelEditButton">Cancel Edit</button>
+                  </div>
+                </form>
+                <div id="productStatus" class="status"></div>
+              </article>
+
+              <article class="account-card">
+                <div class="section-head">
+                  <div>
+                    <span class="section-kicker">Current catalog</span>
+                    <h2>Products</h2>
+                  </div>
+                  <button class="btn btn-secondary" id="exportProductsButton" type="button">Export Products CSV</button>
+                </div>
+                <div id="exportProductsStatus" class="status"></div>
+                <div class="product-toolbar admin-product-toolbar">
+                  <input id="adminProductSearch" class="input" type="search" placeholder="Search products...">
+                  <select id="adminCategoryFilter" class="select">
+                    <option value="">All categories</option>
+                  </select>
+                  <select id="adminAvailabilityFilter" class="select">
+                    <option value="">All availability</option>
+                    <option value="available">Available only</option>
+                    <option value="unavailable">Unavailable only</option>
+                  </select>
+                  <select id="adminProductSort" class="select">
+                    <option value="newest">Newest first</option>
+                    <option value="featured">Featured first</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                  </select>
+                  <select id="adminPageSizeFilter" class="select">
+                    <option value="10">10 per page</option>
+                    <option value="20">20 per page</option>
+                    <option value="30">30 per page</option>
+                  </select>
+                </div>
+                <div class="shop-toolbar-meta">
+                  <div id="adminProductCount" class="result-count"></div>
+                  <div id="adminProductFilters" class="chip-row"></div>
+                </div>
+                <div id="adminProducts" class="admin-products"></div>
+                <div class="pagination-bar">
+                  <div>
+                    <div id="adminPageInfo" class="result-count"></div>
+                    <div id="adminPaginationSummary" class="product-meta"></div>
+                  </div>
+                  <div class="split-actions">
+                    <button id="adminPreviousPageButton" class="btn btn-secondary" type="button">Previous</button>
+                    <button id="adminNextPageButton" class="btn btn-primary" type="button">Next</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="admin-panel hidden" data-admin-panel="orders">
+            <article class="account-card">
+              <div class="section-head">
+                <div>
+                  <span class="section-kicker">Orders</span>
+                  <h2>Manage customer orders</h2>
+                </div>
+                <button class="btn btn-secondary" id="exportOrdersButton" type="button">Export Orders CSV</button>
+              </div>
+              <div id="exportOrdersStatus" class="status"></div>
               <div class="product-toolbar admin-product-toolbar">
-                <input id="adminProductSearch" class="input" type="search" placeholder="Search products...">
-                <select id="adminCategoryFilter" class="select">
-                  <option value="">All categories</option>
+                <input id="adminOrderSearch" class="input" type="search" placeholder="Search by customer, mobile, product...">
+                <select id="adminOrderStatusFilter" class="select">
+                  <option value="">All order statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Packed">Packed</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
                 </select>
-                <select id="adminAvailabilityFilter" class="select">
-                  <option value="">All availability</option>
-                  <option value="available">Available only</option>
-                  <option value="unavailable">Unavailable only</option>
+                <select id="adminPaymentStatusFilter" class="select">
+                  <option value="">All payment statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Failed">Failed</option>
                 </select>
-                <select id="adminProductSort" class="select">
-                  <option value="newest">Newest first</option>
-                  <option value="featured">Featured first</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="name">Name: A to Z</option>
-                </select>
-                <select id="adminPageSizeFilter" class="select">
+                <select id="adminOrderPageSizeFilter" class="select">
                   <option value="10">10 per page</option>
                   <option value="20">20 per page</option>
                   <option value="30">30 per page</option>
                 </select>
               </div>
               <div class="shop-toolbar-meta">
-                <div id="adminProductCount" class="result-count"></div>
-                <div id="adminProductFilters" class="chip-row"></div>
+                <div id="adminOrderCount" class="result-count"></div>
+                <div id="adminOrderFilters" class="chip-row"></div>
               </div>
-              <div id="adminProducts" class="admin-products"></div>
+              <div id="adminOrders" class="order-list"></div>
               <div class="pagination-bar">
                 <div>
-                  <div id="adminPageInfo" class="result-count"></div>
-                  <div id="adminPaginationSummary" class="product-meta"></div>
+                  <div id="adminOrderPageInfo" class="result-count"></div>
+                  <div id="adminOrderPaginationSummary" class="product-meta"></div>
                 </div>
                 <div class="split-actions">
-                  <button id="adminPreviousPageButton" class="btn btn-secondary" type="button">Previous</button>
-                  <button id="adminNextPageButton" class="btn btn-primary" type="button">Next</button>
+                  <button id="adminOrderPreviousPageButton" class="btn btn-secondary" type="button">Previous</button>
+                  <button id="adminOrderNextPageButton" class="btn btn-primary" type="button">Next</button>
                 </div>
               </div>
             </article>
-          </div>
+          </section>
 
-          <article class="account-card">
-            <div class="section-head">
-              <div>
-                <span class="section-kicker">Orders</span>
-                <h2>Manage customer orders</h2>
-              </div>
-              <button class="btn btn-secondary" id="exportOrdersButton" type="button">Export Orders CSV</button>
-            </div>
-            <div id="exportOrdersStatus" class="status"></div>
-            <div class="product-toolbar admin-product-toolbar">
-              <input id="adminOrderSearch" class="input" type="search" placeholder="Search by customer, mobile, product...">
-              <select id="adminOrderStatusFilter" class="select">
-                <option value="">All order statuses</option>
-                <option value="Pending">Pending</option>
-                <option value="Confirmed">Confirmed</option>
-                <option value="Packed">Packed</option>
-                <option value="Shipped">Shipped</option>
-                <option value="Delivered">Delivered</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
-              <select id="adminPaymentStatusFilter" class="select">
-                <option value="">All payment statuses</option>
-                <option value="Pending">Pending</option>
-                <option value="Paid">Paid</option>
-                <option value="Failed">Failed</option>
-              </select>
-              <select id="adminOrderPageSizeFilter" class="select">
-                <option value="10">10 per page</option>
-                <option value="20">20 per page</option>
-                <option value="30">30 per page</option>
-              </select>
-            </div>
-            <div class="shop-toolbar-meta">
-              <div id="adminOrderCount" class="result-count"></div>
-              <div id="adminOrderFilters" class="chip-row"></div>
-            </div>
-            <div id="adminOrders" class="order-list"></div>
-            <div class="pagination-bar">
-              <div>
-                <div id="adminOrderPageInfo" class="result-count"></div>
-                <div id="adminOrderPaginationSummary" class="product-meta"></div>
-              </div>
-              <div class="split-actions">
-                <button id="adminOrderPreviousPageButton" class="btn btn-secondary" type="button">Previous</button>
-                <button id="adminOrderNextPageButton" class="btn btn-primary" type="button">Next</button>
-              </div>
-            </div>
-          </article>
+          <section class="admin-panel hidden" data-admin-panel="coupons">
+            <div class="admin-layout">
+              <article class="account-card">
+                <h2 id="couponFormTitle">Add coupon</h2>
+                <form id="couponForm" class="form-grid">
+                  <div class="form-split">
+                    <input class="input" id="couponCode" type="text" placeholder="Coupon code" required>
+                    <input class="input" id="couponLabel" type="text" placeholder="Coupon label">
+                  </div>
+                  <div class="form-split">
+                    <select class="select" id="couponType">
+                      <option value="percent">Percent discount</option>
+                      <option value="flat">Flat discount</option>
+                    </select>
+                    <input class="input" id="couponValue" type="number" min="1" placeholder="Value" required>
+                  </div>
+                  <div class="form-split">
+                    <input class="input" id="couponMinOrderAmount" type="number" min="0" placeholder="Minimum order amount" value="0">
+                    <input class="input" id="couponMaxDiscount" type="number" min="0" placeholder="Max discount (optional)">
+                  </div>
+                  <label><input id="couponActive" type="checkbox" checked> Coupon is active</label>
+                  <div class="split-actions">
+                    <button class="btn btn-primary" type="submit" id="couponSubmitButton">Save Coupon</button>
+                    <button class="btn btn-secondary hidden" type="button" id="cancelCouponEditButton">Cancel Edit</button>
+                  </div>
+                </form>
+                <div id="couponStatus" class="status"></div>
+              </article>
 
-          <div class="admin-layout">
-            <article class="account-card">
-              <h2 id="couponFormTitle">Add coupon</h2>
-              <form id="couponForm" class="form-grid">
-                <div class="form-split">
-                  <input class="input" id="couponCode" type="text" placeholder="Coupon code" required>
-                  <input class="input" id="couponLabel" type="text" placeholder="Coupon label">
+              <article class="account-card">
+                <div class="section-head">
+                  <div>
+                    <span class="section-kicker">Offer codes</span>
+                    <h2>Coupons</h2>
+                  </div>
                 </div>
-                <div class="form-split">
-                  <select class="select" id="couponType">
-                    <option value="percent">Percent discount</option>
-                    <option value="flat">Flat discount</option>
-                  </select>
-                  <input class="input" id="couponValue" type="number" min="1" placeholder="Value" required>
-                </div>
-                <div class="form-split">
-                  <input class="input" id="couponMinOrderAmount" type="number" min="0" placeholder="Minimum order amount" value="0">
-                  <input class="input" id="couponMaxDiscount" type="number" min="0" placeholder="Max discount (optional)">
-                </div>
-                <label><input id="couponActive" type="checkbox" checked> Coupon is active</label>
-                <div class="split-actions">
-                  <button class="btn btn-primary" type="submit" id="couponSubmitButton">Save Coupon</button>
-                  <button class="btn btn-secondary hidden" type="button" id="cancelCouponEditButton">Cancel Edit</button>
-                </div>
-              </form>
-              <div id="couponStatus" class="status"></div>
-            </article>
-
-            <article class="account-card">
-              <div class="section-head">
-                <div>
-                  <span class="section-kicker">Offer codes</span>
-                  <h2>Coupons</h2>
-                </div>
-              </div>
-              <div id="adminCoupons" class="admin-products"></div>
-            </article>
-          </div>
+                <div id="adminCoupons" class="admin-products"></div>
+              </article>
+            </div>
+          </section>
         </div>
       </section>
     </main>
