@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Jasmitha Fashions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" data-home-link href="index.html">
+          <span class="brand-mark">Jasmitha</span>
+          <span class="brand-tag">Fashions Boutique</span>
+        </a>
+        <nav class="top-nav">
+          <a data-home-link href="index.html">Home</a>
+          <a href="user_home.html">Shop</a>
+          <a href="account.html">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="account.html">Account</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
+          <a class="btn btn-ghost" href="account.html">Wishlist (<span data-wishlist-count>0</span>)</a>
+          <a class="btn btn-secondary" href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+          <a class="btn btn-secondary" data-guest-only href="login.html">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <span class="section-kicker">Product details</span>
+          <h1 class="page-title">Signature piece</h1>
+          <p class="page-subtitle">A closer look at this curated boutique item.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="productDetail" class="product-detail"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="productReviews"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>

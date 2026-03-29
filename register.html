@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Jasmitha Fashions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <a class="brand" data-home-link href="index.html">
+        <span class="brand-mark">Jasmitha</span>
+        <span class="brand-tag">Fashions Boutique</span>
+      </a>
+      <h1>Create your boutique account.</h1>
+      <p class="form-note">Register once and you can save your cart, shop faster, and keep your details in one place.</p>
+      <form id="registerForm" class="form-grid">
+        <input class="input" type="text" id="name" placeholder="Full name" required>
+        <input class="input" type="email" id="email" placeholder="Email address" required>
+        <div class="form-split">
+          <input class="input" type="password" id="password" placeholder="Password" required>
+          <input class="input" type="text" id="mobile" placeholder="Mobile number" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Send OTP</button>
+      </form>
+      <form id="otpForm" class="form-grid hidden">
+        <input class="input" type="text" id="signupOtp" placeholder="Enter OTP" required>
+        <div class="split-actions">
+          <button class="btn btn-primary" type="submit">Verify OTP and Create Account</button>
+          <button class="btn btn-secondary" type="button" id="resendSignupOtp">Resend OTP</button>
+        </div>
+        <button class="btn btn-secondary" type="button" id="editSignupDetails">Edit Details</button>
+      </form>
+      <div id="registerStatus" class="status"></div>
+      <div id="registerOtpHint" class="form-note hidden"></div>
+      <p class="form-note">Already registered? <a class="mini-link" href="login.html">Login here</a></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>

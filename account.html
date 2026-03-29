@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | Jasmitha Fashions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" data-home-link href="index.html">
+          <span class="brand-mark">Jasmitha</span>
+          <span class="brand-tag">Fashions Boutique</span>
+        </a>
+        <nav class="top-nav">
+          <a data-home-link href="index.html">Home</a>
+          <a href="user_home.html">Shop</a>
+          <a href="cart.html">Cart</a>
+          <a class="active" href="account.html">Account</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
+          <a class="btn btn-ghost" href="#wishlistSection">Wishlist (<span data-wishlist-count>0</span>)</a>
+          <a class="btn btn-secondary" href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+          <button class="btn btn-primary" id="logoutButton" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <span class="section-kicker">Profile</span>
+          <h1 class="page-title">Account details</h1>
+          <p class="page-subtitle">Keep your personal details current so your shopping experience stays smooth.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container account-grid">
+          <article class="account-card">
+            <h2>Hello, <span data-user-name>Guest</span></h2>
+            <div class="account-stat">
+              <div class="stat-value" id="orderCartCount">0</div>
+              <div class="stat-label">Items currently in cart</div>
+            </div>
+            <div class="account-stat" style="margin-top:12px;">
+              <div class="stat-value" id="orderCountValue">0</div>
+              <div class="stat-label">Orders placed</div>
+            </div>
+            <div class="account-stat" style="margin-top:12px;">
+              <div class="stat-value" id="wishlistCountValue">0</div>
+              <div class="stat-label">Saved wishlist items</div>
+            </div>
+            <p class="form-note">Your profile is stored locally for quick access and synced with the backend when you save changes.</p>
+          </article>
+          <article class="account-card">
+            <h2>Edit details</h2>
+            <form id="accountForm" class="form-grid">
+              <input class="input" id="accountName" type="text" placeholder="Full name" required>
+              <input class="input" id="accountEmail" type="email" placeholder="Email address" required>
+              <input class="input" id="accountMobile" type="text" placeholder="Mobile number" required>
+              <button class="btn btn-primary" type="submit">Send OTP to Save Changes</button>
+            </form>
+            <form id="accountOtpForm" class="form-grid hidden">
+              <input class="input" id="accountOtp" type="text" placeholder="Enter OTP" required>
+              <div class="split-actions">
+                <button class="btn btn-primary" type="submit">Verify OTP and Update</button>
+                <button class="btn btn-secondary" type="button" id="resendAccountOtp">Resend OTP</button>
+              </div>
+              <button class="btn btn-secondary" type="button" id="cancelAccountOtp">Cancel</button>
+            </form>
+            <div id="accountStatus" class="status"></div>
+            <div id="accountOtpHint" class="form-note hidden"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <article class="account-card" style="margin-bottom:18px;">
+            <div class="section-head">
+              <div>
+                <span class="section-kicker">Saved delivery details</span>
+                <h2>Address book</h2>
+              </div>
+            </div>
+            <form id="addressForm" class="form-grid">
+              <div class="form-split">
+                <input class="input" id="addressLabel" type="text" placeholder="Label: Home, Work" required>
+                <input class="input" id="addressFullName" type="text" placeholder="Full name" required>
+              </div>
+              <div class="form-split">
+                <input class="input" id="addressMobile" type="text" placeholder="Mobile number" required>
+                <input class="input" id="addressPostalCode" type="text" placeholder="Postal code" required>
+              </div>
+              <input class="input" id="addressLine1" type="text" placeholder="Address line" required>
+              <div class="form-split">
+                <input class="input" id="addressCity" type="text" placeholder="City" required>
+                <input class="input" id="addressState" type="text" placeholder="State" required>
+              </div>
+              <label class="product-meta"><input id="addressDefault" type="checkbox"> Make this my default delivery address</label>
+              <div class="admin-actions">
+                <button class="btn btn-primary" id="addressSubmitButton" type="submit">Save Address</button>
+                <button class="btn btn-secondary hidden" id="cancelAddressEdit" type="button">Cancel</button>
+              </div>
+            </form>
+            <div id="addressStatus" class="status"></div>
+            <div id="addressList" class="admin-stack"></div>
+          </article>
+          <article class="account-card" id="wishlistSection" style="margin-bottom:18px;">
+            <div class="section-head">
+              <div>
+                <span class="section-kicker">Saved favorites</span>
+                <h2>Your wishlist</h2>
+              </div>
+            </div>
+            <div id="wishlistGrid" class="product-grid"></div>
+          </article>
+          <article class="account-card">
+            <div class="section-head">
+              <div>
+                <span class="section-kicker">Order history</span>
+                <h2>Your orders</h2>
+              </div>
+            </div>
+            <div id="orderHistory" class="order-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

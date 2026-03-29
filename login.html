@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Jasmitha Fashions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <a class="brand" data-home-link href="index.html">
+        <span class="brand-mark">Jasmitha</span>
+        <span class="brand-tag">Fashions Boutique</span>
+      </a>
+      <h1>Welcome back.</h1>
+      <p class="form-note">Login to continue shopping, manage your cart, and update your profile.</p>
+      <form id="loginForm" class="form-grid">
+        <input class="input" type="email" id="email" placeholder="Email address" required>
+        <input class="input" type="password" id="password" placeholder="Password" required>
+        <button class="btn btn-primary" type="submit">Login</button>
+      </form>
+      <button class="mini-link" id="showForgotPassword" type="button">Forgot password?</button>
+      <form id="forgotPasswordForm" class="form-grid hidden">
+        <input class="input" type="text" id="resetIdentifier" placeholder="Email or mobile number" required>
+        <input class="input hidden" type="text" id="resetOtp" placeholder="Enter OTP">
+        <input class="input hidden" type="password" id="newPassword" placeholder="New password">
+        <div class="split-actions">
+          <button class="btn btn-secondary" type="submit" id="forgotPasswordButton">Send Password Reset OTP</button>
+          <button class="btn btn-ghost hidden" type="button" id="resendResetOtp">Resend OTP</button>
+        </div>
+        <button class="btn btn-ghost hidden" type="button" id="cancelForgotPassword">Cancel</button>
+      </form>
+      <div id="forgotPasswordHint" class="form-note hidden"></div>
+      <div id="loginStatus" class="status"></div>
+      <p class="form-note">New here? <a class="mini-link" href="register.html">Create your account</a></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

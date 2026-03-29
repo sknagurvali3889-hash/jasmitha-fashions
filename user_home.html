@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Jasmitha Fashions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" data-home-link href="index.html">
+          <span class="brand-mark">Jasmitha</span>
+          <span class="brand-tag">Fashions Boutique</span>
+        </a>
+        <nav class="top-nav">
+          <a data-home-link href="index.html">Home</a>
+          <a class="active" href="user_home.html">Shop</a>
+          <a href="account.html">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="account.html">Account</a>
+        </nav>
+        <div class="header-actions">
+          <span class="btn btn-secondary">Hello, <span data-user-name>Guest</span></span>
+          <a class="btn btn-ghost" href="account.html">Wishlist (<span data-wishlist-count>0</span>)</a>
+          <a class="btn btn-secondary" href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+          <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
+          <button class="btn btn-primary" id="logoutButton" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <span class="section-kicker">Shop the edit</span>
+          <h1 class="page-title">Find your next signature look.</h1>
+          <p class="page-subtitle">Search by style, filter by category, size, or price, and add your favorite pieces straight to cart.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="product-toolbar">
+            <input id="searchInput" class="input" type="search" placeholder="Search sarees, jewellery, kurtis, lehengas...">
+            <select id="categoryFilter" class="select">
+              <option value="">All categories</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Sarees">Sarees</option>
+              <option value="Kurtis">Kurtis</option>
+              <option value="Lehengas">Lehengas</option>
+              <option value="Gowns">Gowns</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+            <select id="sizeFilter" class="select">
+              <option value="">All sizes</option>
+              <option value="Free Size">Free Size</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="2.4">2.4</option>
+            </select>
+            <select id="priceFilter" class="select">
+              <option value="">Any price</option>
+              <option value="1000">Up to 1,000</option>
+              <option value="2500">Up to 2,500</option>
+              <option value="4000">Up to 4,000</option>
+              <option value="6000">Up to 6,000</option>
+            </select>
+            <select id="sortFilter" class="select">
+              <option value="newest">Newest arrivals</option>
+              <option value="featured">Featured first</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top rated</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+            <select id="pageSizeFilter" class="select">
+              <option value="24">24 per page</option>
+              <option value="12">12 per page</option>
+              <option value="36">36 per page</option>
+            </select>
+            <button id="clearFiltersButton" class="btn btn-secondary" type="button">Clear Filters</button>
+          </div>
+          <div class="shop-toolbar-meta">
+            <div id="resultCount" class="result-count"></div>
+            <div id="activeFilters" class="chip-row"></div>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+          <div class="pagination-bar">
+            <div>
+              <div id="pageInfo" class="result-count"></div>
+              <div id="paginationSummary" class="product-meta"></div>
+            </div>
+            <div class="split-actions">
+              <button id="loadMoreButton" class="btn btn-primary" type="button">Load More</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="user_home.js"></script>
+</body>
+</html>

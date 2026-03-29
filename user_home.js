@@ -1,0 +1,185 @@
+document.addEventListener("DOMContentLoaded", async () => {
+  const user = JFApp.requireAuth();
+  if (!user) return;
+
+  document.getElementById("logoutButton").addEventListener("click", () => {
+    JFApp.clearUser();
+    window.location.href = JFApp.pageUrl("login.html");
+  });
+
+  const inputs = {
+    search: document.getElementById("searchInput"),
+    category: document.getElementById("categoryFilter"),
+    size: document.getElementById("sizeFilter"),
+    maxPrice: document.getElementById("priceFilter"),
+    sort: document.getElementById("sortFilter"),
+    pageSize: document.getElementById("pageSizeFilter")
+  };
+  const resultCount = document.getElementById("resultCount");
+  const activeFilters = document.getElementById("activeFilters");
+  const productGrid = document.getElementById("productGrid");
+  const paginationSummary = document.getElementById("paginationSummary");
+  const pageInfo = document.getElementById("pageInfo");
+  const loadMoreButton = document.getElementById("loadMoreButton");
+
+  let currentPage = 1;
+  let lastPagination = null;
+  let searchTimer = null;
+  let renderedProducts = [];
+  let isLoadingMore = false;
+
+  function currentFilters() {
+    return {
+      search: inputs.search.value.trim(),
+      category: inputs.category.value,
+      size: inputs.size.value,
+      maxPrice: inputs.maxPrice.value,
+      sort: inputs.sort.value,
+      limit: inputs.pageSize.value
+    };
+  }
+
+  async function loadFilterOptions() {
+    try {
+      const options = await JFApp.fetchProductFilterOptions();
+      const categoryOptions = Array.isArray(options.categories) ? options.categories : [];
+      const sizeOptions = Array.isArray(options.sizes) ? options.sizes : [];
+
+      inputs.category.innerHTML = `
+        <option value="">All categories</option>
+        ${categoryOptions.map((category) => `<option value="${category}">${category}</option>`).join("")}
+      `;
+
+      inputs.size.innerHTML = `
+        <option value="">All sizes</option>
+        ${sizeOptions.map((size) => `<option value="${size}">${size}</option>`).join("")}
+      `;
+    } catch (_error) {
+      // Keep existing fallbacks if dynamic options fail.
+    }
+  }
+
+  function applyDefaultShopView() {
+    inputs.search.value = "";
+    inputs.category.value = "";
+    inputs.size.value = "";
+    inputs.maxPrice.value = "";
+    inputs.sort.value = "newest";
+    inputs.pageSize.value = "24";
+  }
+
+  function renderMeta(filters, pagination) {
+    lastPagination = pagination;
+    resultCount.textContent = `${pagination.totalItems} product${pagination.totalItems === 1 ? "" : "s"} found`;
+
+    const chips = JFApp.activeFilterChips(filters);
+    activeFilters.innerHTML = chips.length
+      ? chips.map((chip) => `<span class="chip">${chip}</span>`).join("")
+      : `<span class="chip chip-muted">All products</span>`;
+
+    pageInfo.textContent = pagination.totalItems
+      ? `Showing ${renderedProducts.length} of ${pagination.totalItems}`
+      : "No products found";
+
+    const start = pagination.totalItems ? 1 : 0;
+    const end = renderedProducts.length;
+    paginationSummary.textContent = pagination.totalItems
+      ? `Loaded ${start}-${end} of ${pagination.totalItems}`
+      : "Try a broader search or remove one of the filters";
+
+    loadMoreButton.disabled = !pagination.hasNextPage || isLoadingMore;
+    loadMoreButton.textContent = pagination.hasNextPage
+      ? (isLoadingMore ? "Loading..." : "Load More")
+      : "All Products Loaded";
+  }
+
+  function renderGrid(filters, pagination) {
+    renderMeta(filters, pagination);
+    JFApp.renderProducts(productGrid, renderedProducts, "Try a broader search or remove one of the filters.");
+  }
+
+  async function fetchPage({ reset = false } = {}) {
+    const filters = currentFilters();
+    if (reset) {
+      currentPage = 1;
+      renderedProducts = [];
+    }
+
+    if (!reset) {
+      isLoadingMore = true;
+      renderMeta(filters, lastPagination || {
+        totalItems: renderedProducts.length,
+        hasNextPage: true
+      });
+    } else {
+      resultCount.textContent = "Loading products...";
+      pageInfo.textContent = "";
+      paginationSummary.textContent = "";
+      loadMoreButton.disabled = true;
+      loadMoreButton.textContent = "Loading...";
+    }
+
+    try {
+      const data = await JFApp.fetchProductCatalog({
+        ...filters,
+        page: currentPage
+      });
+
+      const products = Array.isArray(data.items) ? data.items : [];
+      const pagination = data.pagination || {
+        page: 1,
+        limit: Number(filters.limit || 12),
+        totalPages: 1,
+        totalItems: products.length,
+        hasPreviousPage: false,
+        hasNextPage: false
+      };
+
+      renderedProducts = reset ? products : [...renderedProducts, ...products];
+      renderGrid(filters, pagination);
+    } catch (error) {
+      resultCount.textContent = "Could not load products";
+      paginationSummary.textContent = "";
+      pageInfo.textContent = "";
+      activeFilters.innerHTML = `<span class="chip chip-muted">Catalog unavailable</span>`;
+      if (reset) {
+        productGrid.innerHTML = `<div class="empty-state"><h2>Could not load products</h2><p>${error.message || "Please refresh and try again."}</p></div>`;
+      }
+      loadMoreButton.disabled = false;
+      loadMoreButton.textContent = "Load More";
+    } finally {
+      isLoadingMore = false;
+      if (lastPagination) {
+        renderMeta(filters, lastPagination);
+      }
+    }
+  }
+
+  function queueRender() {
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(() => {
+      fetchPage({ reset: true });
+    }, 180);
+  }
+
+  inputs.search.addEventListener("input", queueRender);
+  [inputs.category, inputs.size, inputs.maxPrice, inputs.sort, inputs.pageSize].forEach((input) => {
+    input.addEventListener("change", queueRender);
+  });
+
+  document.getElementById("clearFiltersButton").addEventListener("click", () => {
+    applyDefaultShopView();
+    fetchPage({ reset: true });
+  });
+
+  loadMoreButton.addEventListener("click", async () => {
+    if (!lastPagination?.hasNextPage || isLoadingMore) return;
+    currentPage += 1;
+    await fetchPage();
+  });
+
+  applyDefaultShopView();
+  await loadFilterOptions();
+  applyDefaultShopView();
+  await fetchPage({ reset: true });
+});

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Jasmitha Fashions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" data-home-link href="index.html">
+          <span class="brand-mark">Jasmitha</span>
+          <span class="brand-tag">Fashions Boutique</span>
+        </a>
+        <nav class="top-nav">
+          <a data-home-link href="index.html">Home</a>
+          <a href="user_home.html">Shop</a>
+          <a class="active" href="cart.html">Cart</a>
+          <a href="account.html">Account</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-secondary" href="user_home.html">Continue Shopping</a>
+          <span class="btn btn-primary">Items: <span data-cart-count>0</span></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <div class="container">
+          <span class="section-kicker">Your selections</span>
+          <h1 class="page-title">Cart</h1>
+          <p class="page-subtitle">Adjust quantities, review totals, and keep your favorite pieces ready for checkout.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cart-layout">
+            <div id="cartList" class="cart-list"></div>
+            <aside class="cart-summary">
+              <h2>Order Summary</h2>
+              <div class="summary-line"><span>Subtotal</span><strong id="subtotalValue"></strong></div>
+              <div class="summary-line"><span>Discount</span><strong id="discountValue">₹0</strong></div>
+              <div class="summary-line"><span>Shipping</span><strong>Free</strong></div>
+              <div class="summary-line summary-total"><span>Total</span><strong id="totalValue"></strong></div>
+              <div class="help-card" style="margin-top:18px;">
+                <strong>Coupon code</strong>
+                <div class="admin-actions" style="margin-top:12px;">
+                  <input class="input" id="couponCodeInput" type="text" placeholder="Enter coupon code">
+                  <button class="btn btn-secondary" id="applyCouponButton" type="button">Apply</button>
+                  <button class="btn btn-ghost hidden" id="removeCouponButton" type="button">Remove</button>
+                </div>
+                <div id="couponStatus" class="status"></div>
+              </div>
+              <div id="savedAddressPanel" class="help-card" style="margin-top:18px;">
+                <strong>Saved addresses</strong>
+                <p class="product-meta" id="savedAddressHint">You can manage saved delivery addresses from your account page.</p>
+                <div id="savedAddressList" class="admin-actions"></div>
+              </div>
+              <form id="checkoutForm" class="checkout-form">
+                <input class="input" id="checkoutName" type="text" placeholder="Full name" required>
+                <input class="input" id="checkoutMobile" type="text" placeholder="Mobile number" required>
+                <input class="input" id="checkoutLine1" type="text" placeholder="Address line" required>
+                <div class="form-split">
+                  <input class="input" id="checkoutCity" type="text" placeholder="City" required>
+                  <input class="input" id="checkoutState" type="text" placeholder="State" required>
+                </div>
+                <input class="input" id="checkoutPostalCode" type="text" placeholder="Postal code" required>
+                <select class="select" id="checkoutPaymentMethod">
+                  <option value="Cash on Delivery">Cash on Delivery</option>
+                  <option value="Online Payment">Online Payment</option>
+                </select>
+                <p class="form-note" id="paymentMethodHint">Cash on Delivery is live now. Online payment will be connected in the next step.</p>
+                <div class="cart-actions">
+                  <button id="checkoutButton" class="btn btn-primary" type="submit">Place Order</button>
+                  <button id="clearCartButton" class="btn btn-secondary" type="button">Clear Cart</button>
+                </div>
+              </form>
+              <div id="checkoutStatus" class="status"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

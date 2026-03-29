@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jasmitha Fashions</title>
+  <meta name="description" content="Jasmitha Fashions is a modern boutique storefront for sarees, jewellery, festive wear, and elegant statement pieces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">Jasmitha</span>
+          <span class="brand-tag">Fashions Boutique</span>
+        </a>
+        <nav class="top-nav">
+          <a class="active" href="index.html">Home</a>
+          <a href="#collections">Collections</a>
+          <a href="#why-us">Why Us</a>
+          <a href="user_home.html">Shop</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost hidden" data-auth-only href="account.html">Account</a>
+          <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
+          <a class="btn btn-secondary" data-guest-only href="login.html">Login</a>
+          <a class="btn btn-primary" data-guest-only href="register.html">Create Account</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Curated Occasion Wear</span>
+            <h1>Dress every celebration with confidence.</h1>
+            <p>Jasmitha Fashions brings together rich sarees, bridal jewellery, modern festive wear, and elegant details that feel ready for weddings, gifting, and everyday style upgrades.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="user_home.html">Explore Collection</a>
+              <a class="btn btn-secondary" href="register.html">Join the Boutique</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric"><strong>150+</strong><span class="stat-label">Boutique-inspired styles</span></div>
+              <div class="metric"><strong>24 hrs</strong><span class="stat-label">Fast order response</span></div>
+              <div class="metric"><strong>100%</strong><span class="stat-label">Festive styling energy</span></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80" alt="Model wearing an elegant saree">
+            <div class="hero-card-copy">
+              <h2>Wedding season, handled beautifully.</h2>
+              <p>From temple jewellery to silk drapes and statement accessories, the boutique is shaped around standout Indian fashion moments.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Signature Categories</span>
+              <h2 class="section-heading">Made for the moments people remember.</h2>
+            </div>
+          </div>
+          <div class="category-grid">
+            <article class="panel"><span class="icon-badge">S</span><h3 class="panel-title">Sarees</h3><p class="section-copy">Statement drapes with festive color, woven detail, and elegant movement for family events and receptions.</p></article>
+            <article class="panel"><span class="icon-badge">J</span><h3 class="panel-title">Jewellery</h3><p class="section-copy">Layered bridal sets, earrings, necklaces, and bangles selected to elevate traditional and modern looks.</p></article>
+            <article class="panel"><span class="icon-badge">F</span><h3 class="panel-title">Festive Wear</h3><p class="section-copy">Kurtis, gowns, and lehengas that balance comfort, richness, and boutique presentation.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="collections">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Featured Products</span>
+              <h2 class="section-heading">A polished preview of the collection.</h2>
+            </div>
+            <a class="mini-link" href="user_home.html">View full shop</a>
+          </div>
+          <div id="featuredProducts" class="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="why-us">
+        <div class="container story-grid">
+          <article class="panel">
+            <span class="section-kicker">Why Jasmitha</span>
+            <h2 class="section-heading">Boutique warmth, modern storefront experience.</h2>
+            <p class="section-copy">This site is built to feel welcoming and ready to grow: customers can browse, register, shop, save to cart, and manage their account in one consistent flow.</p>
+            <div class="split-actions">
+              <a class="btn btn-primary" href="user_home.html">Start Shopping</a>
+              <a class="btn btn-secondary" href="account.html">My Account</a>
+            </div>
+          </article>
+          <div class="benefit-grid">
+            <article class="panel"><span class="icon-badge">01</span><h3>Elegant visual identity</h3><p>Warm luxury tones, editorial typography, and mobile-friendly layouts across every page.</p></article>
+            <article class="panel"><span class="icon-badge">02</span><h3>Works with your backend</h3><p>Auth and account pages connect to your Node API, while the storefront still shows products if the database is empty.</p></article>
+            <article class="panel"><span class="icon-badge">03</span><h3>Ready to expand</h3><p>The structure is clean enough to add admin tools, checkout, orders, and product management next.</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-card">
+        <div>
+          <div class="brand-mark">Jasmitha</div>
+          <p>Festive fashion, bridal sparkle, and boutique curation for every celebration.</p>
+        </div>
+        <a class="btn btn-secondary" href="user_home.html">Open Store</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="homepage.js"></script>
+</body>
+</html>
