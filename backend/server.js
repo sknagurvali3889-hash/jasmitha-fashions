@@ -471,7 +471,7 @@ async function reduceOrderStock(orderItems) {
           }
         }
       ],
-      { returnDocument: "after", session }
+      { returnDocument: "after", session, updatePipeline: true }
     );
 
     if (!updated) {
@@ -611,7 +611,7 @@ async function restoreOrderStock(order) {
           }
         }
       ],
-      { session }
+      { session, updatePipeline: true }
     );
   }
 }
