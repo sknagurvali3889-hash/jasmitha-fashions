@@ -144,6 +144,115 @@ const JFApp = (() => {
     return user.role === "admin" ? "admin.html" : "user_home.html";
   }
 
+  function storefrontPageKey() {
+    const path = window.location.pathname.split("/").pop() || "index.html";
+    if (path === "" || path === "index.html") return "home";
+    if (path === "user_home.html") return "shop";
+    if (path === "cart.html") return "cart";
+    if (path === "account.html") return "account";
+    if (path === "product.html") return "shop";
+    return "";
+  }
+
+  function shouldRenderStorefrontChrome() {
+    return ["home", "shop", "cart", "account"].includes(storefrontPageKey());
+  }
+
+  function ensureBoutiqueFooter() {
+    if (!shouldRenderStorefrontChrome() || document.querySelector("[data-boutique-footer]")) return;
+
+    const main = document.querySelector("main");
+    if (!main) return;
+
+    const footer = document.createElement("footer");
+    footer.className = "boutique-footer";
+    footer.setAttribute("data-boutique-footer", "true");
+    footer.innerHTML = `
+      <div class="container">
+        <div class="boutique-footer-card">
+          <div class="boutique-footer-brand">
+            <div class="boutique-footer-brandline">
+              <div class="boutique-brand-seal">JF</div>
+              <div>
+                <div class="brand-mark">Jasmitha</div>
+                <div class="brand-tag">Fashions Boutique</div>
+              </div>
+            </div>
+            <p>Welcome to Jasmitha Fashions, where festive style meets graceful everyday elegance and every piece is chosen with a boutique touch.</p>
+          </div>
+          <div class="boutique-footer-sections">
+            <details class="boutique-footer-section">
+              <summary>Quick link</summary>
+              <div class="boutique-footer-links">
+                <a href="${pageUrl(homePageForCurrentUser())}">Home</a>
+                <a href="${pageUrl("user_home.html")}">Shop</a>
+                <a href="${pageUrl("cart.html")}">Cart</a>
+                <a href="${pageUrl("account.html")}">Account</a>
+              </div>
+            </details>
+            <details class="boutique-footer-section">
+              <summary>Help</summary>
+              <div class="boutique-footer-links">
+                <a href="${pageUrl("account.html")}">My orders</a>
+                <a href="${pageUrl("account.html")}">Saved addresses</a>
+                <a href="${pageUrl("login.html")}">Login help</a>
+              </div>
+            </details>
+            <details class="boutique-footer-section">
+              <summary>Discover</summary>
+              <div class="boutique-footer-links">
+                <a href="${pageUrl("user_home.html")}">New arrivals</a>
+                <a href="${pageUrl("user_home.html")}">Festive wear</a>
+                <a href="${pageUrl("user_home.html")}">Jewellery</a>
+              </div>
+            </details>
+          </div>
+          <div class="boutique-footer-meta">
+            <span>Copyright © Jasmitha Fashions | 2026</span>
+            <span>Designed for a graceful boutique shopping experience.</span>
+          </div>
+        </div>
+      </div>
+    `;
+    main.insertAdjacentElement("afterend", footer);
+  }
+
+  function ensureMobileBottomNav() {
+    if (!shouldRenderStorefrontChrome() || document.querySelector("[data-mobile-bottom-nav]")) return;
+
+    const active = storefrontPageKey();
+    const nav = document.createElement("nav");
+    nav.className = "mobile-bottom-nav";
+    nav.setAttribute("data-mobile-bottom-nav", "true");
+    nav.innerHTML = `
+      <a class="mobile-bottom-link ${active === "home" ? "active" : ""}" href="${pageUrl(homePageForCurrentUser())}">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5v8a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a class="mobile-bottom-link ${active === "shop" ? "active" : ""}" href="${pageUrl("user_home.html")}">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.2 10.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8a3 3 0 1 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>Shop</span>
+      </a>
+      <a class="mobile-bottom-link ${active === "cart" ? "active" : ""}" href="${pageUrl("cart.html")}">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14l-1.4 11a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9L5 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7.5a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>Cart</span>
+      </a>
+      <a class="mobile-bottom-link ${active === "account" ? "active" : ""}" href="${pageUrl("account.html")}">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19a6.7 6.7 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>Account</span>
+      </a>
+    `;
+    document.body.appendChild(nav);
+  }
+
   function authHeaders() {
     const token = getUser()?.token;
     return token ? { Authorization: `Bearer ${token}` } : {};
@@ -308,6 +417,8 @@ const JFApp = (() => {
     });
     updateCartCount();
     updateWishlistCount();
+    ensureBoutiqueFooter();
+    ensureMobileBottomNav();
   }
 
   function requireAuth(redirect = "login.html") {
@@ -586,7 +697,7 @@ const JFApp = (() => {
     }
 
     container.innerHTML = products.map((product) => `
-      <article class="product-card ${isOnSale(product) ? "sale-card" : ""}">
+      <article class="product-card ${isOnSale(product) ? "sale-card" : ""}" data-open-product="${product._id}">
         <img src="${productPrimaryImage(product)}" alt="${product.name}">
         <div class="product-body">
           <div class="product-topline">
@@ -641,6 +752,13 @@ const JFApp = (() => {
         const product = products.find((item) => item._id === button.dataset.wishlistProduct);
         const saved = toggleWishlist(product);
         button.textContent = saved ? "Saved" : "Save";
+      });
+    });
+
+    container.querySelectorAll("[data-open-product]").forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("button, a")) return;
+        window.location.href = pageUrl(`product.html?id=${card.dataset.openProduct}`);
       });
     });
   }
