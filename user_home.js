@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const mobileDrawer = document.getElementById("shopMobileDrawer");
   const mobileDrawerClose = document.getElementById("shopMobileDrawerClose");
   const searchButton = document.getElementById("shopSearchButton");
+  const filterToolbar = document.getElementById("shopFilterToolbar");
+  const filterCloseButton = document.getElementById("shopFilterCloseButton");
 
   document.getElementById("logoutButton").addEventListener("click", () => {
     JFApp.clearUser();
@@ -33,6 +35,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.body.classList.toggle("drawer-open", shouldOpen);
   }
 
+  function toggleFilters(forceOpen) {
+    if (!filterToolbar || window.innerWidth > 640) return;
+    const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !filterToolbar.classList.contains("is-open");
+    filterToolbar.classList.toggle("is-open", shouldOpen);
+    document.body.classList.toggle("filters-open", shouldOpen);
+    if (shouldOpen) {
+      window.setTimeout(() => inputs.search.focus(), 120);
+    }
+  }
+
   mobileMenuToggle?.addEventListener("click", () => toggleDrawer(true));
   mobileDrawerClose?.addEventListener("click", () => toggleDrawer(false));
   mobileDrawer?.addEventListener("click", (event) => {
@@ -42,9 +54,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   searchButton?.addEventListener("click", () => {
+    if (window.innerWidth <= 640) {
+      toggleFilters(true);
+      return;
+    }
+
     document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(() => inputs.search.focus(), 180);
   });
+
+  filterCloseButton?.addEventListener("click", () => toggleFilters(false));
 
   let currentPage = 1;
   let lastPagination = null;
@@ -194,6 +213,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("clearFiltersButton").addEventListener("click", () => {
     applyDefaultShopView();
     fetchPage({ reset: true });
+    toggleFilters(false);
   });
 
   document.querySelectorAll("[data-category-quick]").forEach((button) => {
@@ -208,6 +228,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!lastPagination?.hasNextPage || isLoadingMore) return;
     currentPage += 1;
     await fetchPage();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 640) {
+      filterToolbar?.classList.remove("is-open");
+      document.body.classList.remove("filters-open");
+    }
   });
 
   applyDefaultShopView();
