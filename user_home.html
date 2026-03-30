@@ -7,10 +7,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260330b">
+  <link rel="stylesheet" href="style.css?v=20260330c">
 </head>
 <body>
   <div class="page-shell">
+    <div class="shop-mobile-bar">
+      <button class="mobile-icon-button shop-mobile-menu" id="shopMobileMenuToggle" type="button" aria-label="Open menu">&#9776;</button>
+      <a class="shop-mobile-brand" data-home-link href="index.html">Jasmitha Fashions</a>
+      <div class="shop-mobile-actions">
+        <button class="mobile-icon-button" id="shopSearchButton" type="button" aria-label="Search products">&#9906;</button>
+        <a class="mobile-icon-button" href="https://wa.me/918179605189" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">W</a>
+        <a class="mobile-icon-button" href="cart.html" aria-label="Open cart">&#128717;</a>
+      </div>
+    </div>
+
+    <aside class="shop-mobile-drawer hidden" id="shopMobileDrawer">
+      <div class="shop-mobile-drawer-card">
+        <div class="shop-mobile-drawer-head">
+          <strong>Jasmitha Fashions</strong>
+          <button class="mobile-icon-button" id="shopMobileDrawerClose" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="shop-mobile-drawer-nav">
+          <a data-home-link href="index.html">Home</a>
+          <a href="user_home.html">Shop</a>
+          <a href="account.html">My Account</a>
+          <a href="register.html">Register</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </aside>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" data-home-link href="index.html">
@@ -25,7 +51,7 @@
           <a href="account.html">Account</a>
         </nav>
         <div class="header-actions">
-          <span class="btn btn-secondary shop-greeting">Hello, <span data-user-name>Guest</span></span>
+          <a class="btn btn-secondary" href="user_home.html">Shop</a>
           <a class="btn btn-ghost" href="account.html">Wishlist <span class="count-pill">(<span data-wishlist-count>0</span>)</span></a>
           <a class="btn btn-secondary" href="cart.html">Cart <span class="count-pill">(<span data-cart-count>0</span>)</span></a>
           <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
@@ -35,34 +61,17 @@
     </header>
 
     <main>
-      <section class="page-intro">
-        <div class="container shop-hero">
-          <div class="shop-hero-copy">
-            <span class="section-kicker">Shop the edit</span>
-            <h1 class="page-title">A softer boutique feel for every scroll.</h1>
-            <p class="page-subtitle">Browse curated festive wear, save favorites, and discover elegant looks in a cleaner shopping space.</p>
-            <div class="shop-hero-links">
-              <a class="mini-link" href="account.html">Open Wishlist</a>
-              <a class="mini-link" href="cart.html">Open Cart</a>
-            </div>
-          </div>
-          <div class="shop-hero-card">
-            <div class="shop-hero-stat">
-              <strong data-cart-count>0</strong>
-              <span>Items in your cart</span>
-            </div>
-            <div class="shop-hero-stat">
-              <strong data-wishlist-count>0</strong>
-              <span>Saved styles</span>
-            </div>
-            <p>New arrivals, bridal pieces, and occasion edits all in one place.</p>
-          </div>
-        </div>
-      </section>
-
       <section class="section">
         <div class="container">
-          <div class="product-toolbar shop-toolbar-card">
+          <div class="shop-category-strip">
+            <a class="shop-category-bubble" href="#" data-category-quick="Sarees"><span>S</span><strong>Sarees</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Jewellery"><span>J</span><strong>Jewellery</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Lehengas"><span>L</span><strong>Lehengas</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Kurtis"><span>K</span><strong>Kurtis</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Accessories"><span>A</span><strong>Accessories</strong></a>
+          </div>
+
+          <div class="product-toolbar shop-toolbar-card" id="shopFilterToolbar">
             <input id="searchInput" class="input" type="search" placeholder="Search sarees, jewellery, kurtis, lehengas...">
             <select id="categoryFilter" class="select">
               <option value="">All categories</option>
@@ -102,11 +111,14 @@
             </select>
             <button id="clearFiltersButton" class="btn btn-secondary" type="button">Clear Filters</button>
           </div>
+
           <div class="shop-toolbar-meta">
             <div id="resultCount" class="result-count"></div>
             <div id="activeFilters" class="chip-row"></div>
           </div>
+
           <div id="productGrid" class="product-grid"></div>
+
           <div class="pagination-bar">
             <div>
               <div id="pageInfo" class="result-count"></div>
@@ -121,7 +133,7 @@
     </main>
   </div>
 
-  <script src="script.js?v=20260330b"></script>
-  <script src="user_home.js?v=20260330b"></script>
+  <script src="script.js?v=20260330c"></script>
+  <script src="user_home.js?v=20260330c"></script>
 </body>
 </html>

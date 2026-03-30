@@ -2,6 +2,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const user = JFApp.requireAuth();
   if (!user) return;
 
+  const mobileMenuToggle = document.getElementById("shopMobileMenuToggle");
+  const mobileDrawer = document.getElementById("shopMobileDrawer");
+  const mobileDrawerClose = document.getElementById("shopMobileDrawerClose");
+  const searchButton = document.getElementById("shopSearchButton");
+
   document.getElementById("logoutButton").addEventListener("click", () => {
     JFApp.clearUser();
     window.location.href = JFApp.pageUrl("login.html");
@@ -21,6 +26,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   const paginationSummary = document.getElementById("paginationSummary");
   const pageInfo = document.getElementById("pageInfo");
   const loadMoreButton = document.getElementById("loadMoreButton");
+
+  function toggleDrawer(forceOpen) {
+    const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : mobileDrawer.classList.contains("hidden");
+    mobileDrawer.classList.toggle("hidden", !shouldOpen);
+    document.body.classList.toggle("drawer-open", shouldOpen);
+  }
+
+  mobileMenuToggle?.addEventListener("click", () => toggleDrawer(true));
+  mobileDrawerClose?.addEventListener("click", () => toggleDrawer(false));
+  mobileDrawer?.addEventListener("click", (event) => {
+    if (event.target === mobileDrawer) {
+      toggleDrawer(false);
+    }
+  });
+
+  searchButton?.addEventListener("click", () => {
+    document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => inputs.search.focus(), 180);
+  });
 
   let currentPage = 1;
   let lastPagination = null;
@@ -170,6 +194,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("clearFiltersButton").addEventListener("click", () => {
     applyDefaultShopView();
     fetchPage({ reset: true });
+  });
+
+  document.querySelectorAll("[data-category-quick]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      inputs.category.value = button.dataset.categoryQuick;
+      fetchPage({ reset: true });
+    });
   });
 
   loadMoreButton.addEventListener("click", async () => {
