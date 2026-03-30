@@ -253,6 +253,34 @@ const JFApp = (() => {
     document.body.appendChild(nav);
   }
 
+  function setupMobileBottomNavScroll() {
+    if (!shouldRenderStorefrontChrome()) return;
+
+    const nav = document.querySelector("[data-mobile-bottom-nav]");
+    if (!nav || nav.dataset.scrollBound === "true") return;
+
+    let lastY = window.scrollY;
+
+    const updateVisibility = () => {
+      if (window.innerWidth > 640) {
+        nav.classList.remove("is-hidden");
+        return;
+      }
+
+      const currentY = window.scrollY;
+      const scrollingDown = currentY > lastY;
+      const nearTop = currentY < 24;
+
+      nav.classList.toggle("is-hidden", !scrollingDown || nearTop);
+      lastY = currentY;
+    };
+
+    nav.dataset.scrollBound = "true";
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+  }
+
   function authHeaders() {
     const token = getUser()?.token;
     return token ? { Authorization: `Bearer ${token}` } : {};
@@ -409,6 +437,10 @@ const JFApp = (() => {
     document.querySelectorAll("[data-auth-only]").forEach((node) => node.classList.toggle("hidden", !user));
     document.querySelectorAll("[data-guest-only]").forEach((node) => node.classList.toggle("hidden", Boolean(user)));
     document.querySelectorAll("[data-admin-only]").forEach((node) => node.classList.toggle("hidden", !isAdmin()));
+    document.querySelectorAll("[data-session-link]").forEach((node) => {
+      const target = node.getAttribute("data-session-link");
+      node.setAttribute("href", pageUrl(user ? target : "login.html"));
+    });
     document.querySelectorAll("[data-home-link]").forEach((node) => {
       node.setAttribute("href", pageUrl(homePageForCurrentUser()));
     });
@@ -419,6 +451,7 @@ const JFApp = (() => {
     updateWishlistCount();
     ensureBoutiqueFooter();
     ensureMobileBottomNav();
+    setupMobileBottomNavScroll();
   }
 
   function requireAuth(redirect = "login.html") {
