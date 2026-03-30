@@ -83,23 +83,23 @@
       <section class="section shop-desktop-showcase">
         <div class="container hero-grid">
           <div class="hero-copy homepage-hero-copy">
-            <span class="eyebrow">Welcome back</span>
-            <h1>Jasmitha Designers</h1>
-            <p>Start from your home page, explore boutique collections, and then open Products when you want the full shopping catalog.</p>
+            <span class="eyebrow" id="userHeroEyebrow">Welcome back</span>
+            <h1 id="userHeroTitle">Jasmitha Designers</h1>
+            <p id="userHeroSubtitle">Start from your home page, explore boutique collections, and then open Products when you want the full shopping catalog.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="products.html">Open Products</a>
-              <a class="btn btn-secondary" href="account.html">My Account</a>
+              <a class="btn btn-primary" id="userHeroPrimaryAction" href="products.html">Open Products</a>
+              <a class="btn btn-secondary" id="userHeroSecondaryAction" href="account.html">My Account</a>
             </div>
           </div>
           <div class="hero-card homepage-hero-collage">
             <article class="hero-collage-card hero-collage-card-tall">
-              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80" alt="Boutique saree styling">
+              <img id="userHeroImage1" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80" alt="Boutique saree styling">
             </article>
             <article class="hero-collage-card hero-collage-card-wide">
-              <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80" alt="Festive fashion collection">
+              <img id="userHeroImage2" src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80" alt="Festive fashion collection">
             </article>
             <article class="hero-collage-card hero-collage-card-medium">
-              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Jewellery and ethnic styling">
+              <img id="userHeroImage3" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Jewellery and ethnic styling">
             </article>
           </div>
         </div>
@@ -114,32 +114,7 @@
             </div>
             <a class="mini-link" href="products.html">All products</a>
           </div>
-          <div class="homepage-category-row">
-            <a class="homepage-category-card" href="products.html">
-              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Sarees">
-              <h3>Sarees</h3>
-            </a>
-            <a class="homepage-category-card" href="products.html">
-              <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=600&q=80" alt="Clothing">
-              <h3>Clothing</h3>
-            </a>
-            <a class="homepage-category-card" href="products.html">
-              <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80" alt="Dress materials">
-              <h3>Dress Materials</h3>
-            </a>
-            <a class="homepage-category-card" href="products.html">
-              <img src="https://images.unsplash.com/photo-1621184455862-c163dfb30e0f?auto=format&fit=crop&w=600&q=80" alt="Accessories">
-              <h3>Accessories</h3>
-            </a>
-            <a class="homepage-category-card" href="products.html">
-              <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Bags">
-              <h3>Bags</h3>
-            </a>
-            <a class="homepage-category-card" href="products.html">
-              <img src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=600&q=80" alt="Lehengas">
-              <h3>Lehengas</h3>
-            </a>
-          </div>
+          <div id="userCategoryCards" class="homepage-category-row"></div>
         </div>
       </section>
 
@@ -147,8 +122,8 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Featured</span>
-              <h2 class="section-heading">Selected pieces from the catalog.</h2>
+              <span class="section-kicker" id="userFeaturedKicker">Featured</span>
+              <h2 class="section-heading" id="userFeaturedTitle">Selected pieces from the catalog.</h2>
             </div>
             <a class="mini-link" href="products.html">See all products</a>
           </div>

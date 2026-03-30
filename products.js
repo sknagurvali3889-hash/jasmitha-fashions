@@ -122,6 +122,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     inputs.pageSize.value = "24";
   }
 
+  function applyInitialFiltersFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const search = params.get("search");
+    const category = params.get("category");
+    if (search) inputs.search.value = search;
+    if (category) inputs.category.value = category;
+  }
+
   function renderMeta(filters, pagination) {
     lastPagination = pagination;
     resultCount.textContent = `${pagination.totalItems} product${pagination.totalItems === 1 ? "" : "s"} found`;
@@ -244,5 +252,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   applyDefaultShopView();
   await loadFilterOptions();
   applyDefaultShopView();
+  applyInitialFiltersFromUrl();
   await fetchPage({ reset: true });
 });

@@ -37,6 +37,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const topProductsList = document.getElementById("adminTopProducts");
   const adminTabButtons = Array.from(document.querySelectorAll("[data-admin-tab]"));
   const adminPanels = Array.from(document.querySelectorAll("[data-admin-panel]"));
+  const storefrontForm = document.getElementById("storefrontForm");
+  const storefrontStatus = document.getElementById("storefrontStatus");
+  const storefrontFeaturedProducts = document.getElementById("storefrontFeaturedProducts");
   const formTitle = document.getElementById("adminFormTitle");
   const submitButton = document.getElementById("productSubmitButton");
   const cancelEditButton = document.getElementById("cancelEditButton");
@@ -62,6 +65,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   let adminOrderPagination = null;
   let adminOrderSearchTimer = null;
   let activeAdminPanel = "insights";
+  let storefrontProductOptions = [];
+  let storefrontHeroImages = ["", "", ""];
+  let storefrontCategoryImages = Array.from({ length: 6 }, () => "");
+  let storefrontPreviewUrls = [];
 
   document.getElementById("adminLogoutButton").addEventListener("click", () => {
     JFApp.clearUser();
@@ -81,6 +88,133 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (window.location.hash !== `#${panelName}`) {
       window.location.hash = panelName;
     }
+  }
+
+  function revokeStorefrontPreviewUrls() {
+    storefrontPreviewUrls.forEach((url) => URL.revokeObjectURL(url));
+    storefrontPreviewUrls = [];
+  }
+
+  function storefrontSelectedFile(inputId) {
+    return document.getElementById(inputId)?.files?.[0] || null;
+  }
+
+  function renderStorefrontImagePreview(containerId, currentUrl, file) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    if (!currentUrl && !file) {
+      container.innerHTML = `<div class="empty-state"><p>No image selected yet.</p></div>`;
+      return;
+    }
+
+    const previewSrc = file ? URL.createObjectURL(file) : currentUrl;
+    if (file) storefrontPreviewUrls.push(previewSrc);
+    const label = file ? file.name : "Current image";
+
+    container.innerHTML = `
+      <article class="image-preview-card">
+        <img src="${previewSrc}" alt="${label}">
+        <span class="preview-label">${label}</span>
+      </article>
+    `;
+  }
+
+  function renderStorefrontImagePreviews() {
+    revokeStorefrontPreviewUrls();
+    for (let index = 0; index < 3; index += 1) {
+      renderStorefrontImagePreview(`storefrontHeroImage${index + 1}Preview`, storefrontHeroImages[index], storefrontSelectedFile(`storefrontHeroImage${index + 1}File`));
+    }
+    for (let index = 0; index < 6; index += 1) {
+      renderStorefrontImagePreview(`categoryCardImage${index + 1}Preview`, storefrontCategoryImages[index], storefrontSelectedFile(`categoryCardImage${index + 1}File`));
+    }
+  }
+
+  function storefrontCategoryCard(index) {
+    return {
+      title: document.getElementById(`categoryCardTitle${index}`).value.trim(),
+      category: document.getElementById(`categoryCardCategory${index}`).value.trim(),
+      image: storefrontCategoryImages[index - 1] || ""
+    };
+  }
+
+  function storefrontFormData() {
+    const payload = {
+      heroEyebrow: document.getElementById("storefrontHeroEyebrow").value.trim(),
+      heroTitle: document.getElementById("storefrontHeroTitle").value.trim(),
+      heroSubtitle: document.getElementById("storefrontHeroSubtitle").value.trim(),
+      heroPrimaryLabel: document.getElementById("storefrontHeroPrimaryLabel").value.trim(),
+      heroPrimaryHref: document.getElementById("storefrontHeroPrimaryHref").value.trim(),
+      heroSecondaryLabel: document.getElementById("storefrontHeroSecondaryLabel").value.trim(),
+      heroSecondaryHref: document.getElementById("storefrontHeroSecondaryHref").value.trim(),
+      heroImages: storefrontHeroImages.filter(Boolean),
+      featuredSectionKicker: document.getElementById("storefrontFeaturedSectionKicker").value.trim(),
+      featuredSectionTitle: document.getElementById("storefrontFeaturedSectionTitle").value.trim(),
+      categoryCards: Array.from({ length: 6 }, (_item, index) => storefrontCategoryCard(index + 1)).filter((card) => card.title && card.image),
+      featuredProductIds: Array.from(storefrontFeaturedProducts.querySelectorAll("input[type='checkbox']:checked")).map((input) => input.value)
+    };
+
+    const formData = new FormData();
+    formData.append("storefrontData", JSON.stringify(payload));
+    for (let index = 0; index < 3; index += 1) {
+      const heroFile = storefrontSelectedFile(`storefrontHeroImage${index + 1}File`);
+      if (heroFile) formData.append(`heroImageFile${index + 1}`, heroFile);
+    }
+    for (let index = 0; index < 6; index += 1) {
+      const categoryFile = storefrontSelectedFile(`categoryCardImage${index + 1}File`);
+      if (categoryFile) formData.append(`categoryCardImageFile${index + 1}`, categoryFile);
+    }
+    return formData;
+  }
+
+  function fillStorefrontForm(settings) {
+    document.getElementById("storefrontHeroEyebrow").value = settings.heroEyebrow || "";
+    document.getElementById("storefrontHeroTitle").value = settings.heroTitle || "";
+    document.getElementById("storefrontHeroSubtitle").value = settings.heroSubtitle || "";
+    document.getElementById("storefrontHeroPrimaryLabel").value = settings.heroPrimaryLabel || "";
+    document.getElementById("storefrontHeroPrimaryHref").value = settings.heroPrimaryHref || "";
+    document.getElementById("storefrontHeroSecondaryLabel").value = settings.heroSecondaryLabel || "";
+    document.getElementById("storefrontHeroSecondaryHref").value = settings.heroSecondaryHref || "";
+    storefrontHeroImages = [
+      settings.heroImages?.[0] || "",
+      settings.heroImages?.[1] || "",
+      settings.heroImages?.[2] || ""
+    ];
+    for (let index = 1; index <= 3; index += 1) {
+      document.getElementById(`storefrontHeroImage${index}File`).value = "";
+    }
+    document.getElementById("storefrontFeaturedSectionKicker").value = settings.featuredSectionKicker || "";
+    document.getElementById("storefrontFeaturedSectionTitle").value = settings.featuredSectionTitle || "";
+
+    for (let index = 1; index <= 6; index += 1) {
+      const card = settings.categoryCards?.[index - 1] || {};
+      document.getElementById(`categoryCardTitle${index}`).value = card.title || "";
+      document.getElementById(`categoryCardCategory${index}`).value = card.category || "";
+      storefrontCategoryImages[index - 1] = card.image || "";
+      document.getElementById(`categoryCardImage${index}File`).value = "";
+    }
+
+    renderStorefrontImagePreviews();
+    renderStorefrontFeaturedProducts(settings.featuredProductIds || []);
+  }
+
+  function renderStorefrontFeaturedProducts(selectedIds = []) {
+    const selected = new Set(selectedIds.map((id) => String(id)));
+    if (!storefrontProductOptions.length) {
+      storefrontFeaturedProducts.innerHTML = `<div class="empty-state"><h2>No products yet</h2><p>Add products first, then choose which ones appear on the customer home page.</p></div>`;
+      return;
+    }
+
+    storefrontFeaturedProducts.innerHTML = storefrontProductOptions.map((product) => `
+      <label class="storefront-featured-item">
+        <img src="${product.image}" alt="${product.name}">
+        <div>
+          <strong>${product.name}</strong>
+          <span>${product.category || "Collection"}${product.featured ? " · Featured in catalog" : ""}</span>
+        </div>
+        <input type="checkbox" value="${product._id}" ${selected.has(String(product._id)) ? "checked" : ""}>
+      </label>
+    `).join("");
   }
 
   function parseImageUrls(value) {
@@ -373,6 +507,26 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  async function loadStorefrontProductOptions() {
+    try {
+      storefrontProductOptions = await JFApp.request("/admin/products/options", { method: "GET" });
+    } catch (_error) {
+      storefrontProductOptions = [];
+    }
+  }
+
+  async function loadStorefrontSettings() {
+    try {
+      const settings = await JFApp.request("/admin/storefront-settings", { method: "GET" });
+      fillStorefrontForm(settings);
+      storefrontStatus.textContent = "";
+      storefrontStatus.className = "status";
+    } catch (error) {
+      storefrontStatus.textContent = error.message || "Could not load storefront settings.";
+      storefrontStatus.className = "status error";
+    }
+  }
+
   async function loadProducts() {
     const filters = currentAdminFilters();
     const data = await JFApp.fetchAdminProducts({
@@ -444,6 +598,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           method: "PATCH",
           body: JSON.stringify({ available: button.dataset.available !== "true" })
         });
+        await loadStorefrontProductOptions();
+        await loadStorefrontSettings();
         await loadProducts();
       });
     });
@@ -452,6 +608,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       button.addEventListener("click", async () => {
         await JFApp.request(`/admin/products/${button.dataset.deleteId}`, { method: "DELETE" });
         if (editingId === button.dataset.deleteId) resetForm();
+        await loadStorefrontProductOptions();
+        await loadStorefrontSettings();
         await loadProducts();
       });
     });
@@ -691,7 +849,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       resetForm();
       adminPage = 1;
       await loadAnalytics();
+      await loadStorefrontProductOptions();
       await loadProducts();
+      await loadStorefrontSettings();
       await loadOrders();
       await loadCoupons();
     } catch (error) {
@@ -701,6 +861,26 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   cancelEditButton.addEventListener("click", resetForm);
+
+  storefrontForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    storefrontStatus.textContent = "Saving storefront...";
+    storefrontStatus.className = "status";
+
+    try {
+      const response = await JFApp.request("/admin/storefront-settings", {
+        method: "PUT",
+        body: storefrontFormData(),
+        headers: {}
+      });
+      storefrontStatus.textContent = response.message || "Storefront updated.";
+      storefrontStatus.className = "status success";
+      fillStorefrontForm(response.settings || {});
+    } catch (error) {
+      storefrontStatus.textContent = error.message || "Could not save storefront settings.";
+      storefrontStatus.className = "status error";
+    }
+  });
 
   couponForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -833,15 +1013,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderImagePreview();
   });
 
+  for (let index = 1; index <= 3; index += 1) {
+    document.getElementById(`storefrontHeroImage${index}File`)?.addEventListener("change", renderStorefrontImagePreviews);
+  }
+
+  for (let index = 1; index <= 6; index += 1) {
+    document.getElementById(`categoryCardImage${index}File`)?.addEventListener("change", renderStorefrontImagePreviews);
+  }
+
   resetForm();
   resetCouponForm();
   const requestedPanel = window.location.hash.replace("#", "");
-  if (["insights", "products", "orders", "coupons"].includes(requestedPanel)) {
+  if (["insights", "storefront", "products", "orders", "coupons"].includes(requestedPanel)) {
     setActiveAdminPanel(requestedPanel);
   } else {
     setActiveAdminPanel(activeAdminPanel);
   }
   await loadAnalytics();
+  await loadStorefrontProductOptions();
+  await loadStorefrontSettings();
   await loadAdminFilterOptions();
   await loadProducts();
   await loadOrders();

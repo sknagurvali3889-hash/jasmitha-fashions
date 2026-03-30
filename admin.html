@@ -49,6 +49,7 @@
             </div>
             <div class="admin-tab-bar">
               <button class="btn btn-primary admin-tab-button" type="button" data-admin-tab="insights">Insights</button>
+              <button class="btn btn-secondary admin-tab-button" type="button" data-admin-tab="storefront">Storefront</button>
               <button class="btn btn-secondary admin-tab-button" type="button" data-admin-tab="products">Products</button>
               <button class="btn btn-secondary admin-tab-button" type="button" data-admin-tab="orders">Orders</button>
               <button class="btn btn-secondary admin-tab-button" type="button" data-admin-tab="coupons">Coupons</button>
@@ -66,6 +67,132 @@
               <div id="adminAnalytics" class="account-grid"></div>
               <div id="adminTopProducts" class="admin-products" style="margin-top:18px;"></div>
             </article>
+          </section>
+
+          <section class="admin-panel hidden" data-admin-panel="storefront">
+            <div class="admin-layout">
+              <article class="account-card">
+                <div class="section-head">
+                  <div>
+                    <span class="section-kicker">Customer home</span>
+                    <h2>Storefront content</h2>
+                  </div>
+                </div>
+                <form id="storefrontForm" class="form-grid">
+                  <div class="form-split">
+                    <input class="input" id="storefrontHeroEyebrow" type="text" placeholder="Hero eyebrow">
+                    <input class="input" id="storefrontHeroTitle" type="text" placeholder="Hero title">
+                  </div>
+                  <textarea class="textarea" id="storefrontHeroSubtitle" placeholder="Hero subtitle"></textarea>
+                  <div class="form-split">
+                    <input class="input" id="storefrontHeroPrimaryLabel" type="text" placeholder="Primary button label">
+                    <input class="input" id="storefrontHeroPrimaryHref" type="text" placeholder="Primary button link">
+                  </div>
+                  <div class="form-split">
+                    <input class="input" id="storefrontHeroSecondaryLabel" type="text" placeholder="Secondary button label">
+                    <input class="input" id="storefrontHeroSecondaryHref" type="text" placeholder="Secondary button link">
+                  </div>
+
+                  <div class="storefront-group">
+                    <div class="section-head">
+                      <div>
+                        <span class="section-kicker">Hero images</span>
+                        <h3>Desktop collage</h3>
+                      </div>
+                    </div>
+                    <div class="form-grid storefront-grid-3">
+                      <div class="storefront-image-picker">
+                        <strong class="storefront-slot-label">Hero image 1</strong>
+                        <input class="input" id="storefrontHeroImage1File" type="file" accept="image/*">
+                        <div id="storefrontHeroImage1Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </div>
+                      <div class="storefront-image-picker">
+                        <strong class="storefront-slot-label">Hero image 2</strong>
+                        <input class="input" id="storefrontHeroImage2File" type="file" accept="image/*">
+                        <div id="storefrontHeroImage2Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </div>
+                      <div class="storefront-image-picker">
+                        <strong class="storefront-slot-label">Hero image 3</strong>
+                        <input class="input" id="storefrontHeroImage3File" type="file" accept="image/*">
+                        <div id="storefrontHeroImage3Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="storefront-group">
+                    <div class="section-head">
+                      <div>
+                        <span class="section-kicker">Circle categories</span>
+                        <h3>Home category cards</h3>
+                      </div>
+                    </div>
+                    <div class="storefront-category-editor">
+                      <article class="storefront-card-editor">
+                        <strong class="storefront-slot-label">Category card 1</strong>
+                        <input class="input" id="categoryCardTitle1" type="text" placeholder="Title 1">
+                        <input class="input" id="categoryCardCategory1" type="text" placeholder="Category filter 1">
+                        <input class="input" id="categoryCardImage1File" type="file" accept="image/*">
+                        <div id="categoryCardImage1Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </article>
+                      <article class="storefront-card-editor">
+                        <strong class="storefront-slot-label">Category card 2</strong>
+                        <input class="input" id="categoryCardTitle2" type="text" placeholder="Title 2">
+                        <input class="input" id="categoryCardCategory2" type="text" placeholder="Category filter 2">
+                        <input class="input" id="categoryCardImage2File" type="file" accept="image/*">
+                        <div id="categoryCardImage2Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </article>
+                      <article class="storefront-card-editor">
+                        <strong class="storefront-slot-label">Category card 3</strong>
+                        <input class="input" id="categoryCardTitle3" type="text" placeholder="Title 3">
+                        <input class="input" id="categoryCardCategory3" type="text" placeholder="Category filter 3">
+                        <input class="input" id="categoryCardImage3File" type="file" accept="image/*">
+                        <div id="categoryCardImage3Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </article>
+                      <article class="storefront-card-editor">
+                        <strong class="storefront-slot-label">Category card 4</strong>
+                        <input class="input" id="categoryCardTitle4" type="text" placeholder="Title 4">
+                        <input class="input" id="categoryCardCategory4" type="text" placeholder="Category filter 4">
+                        <input class="input" id="categoryCardImage4File" type="file" accept="image/*">
+                        <div id="categoryCardImage4Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </article>
+                      <article class="storefront-card-editor">
+                        <strong class="storefront-slot-label">Category card 5</strong>
+                        <input class="input" id="categoryCardTitle5" type="text" placeholder="Title 5">
+                        <input class="input" id="categoryCardCategory5" type="text" placeholder="Category filter 5">
+                        <input class="input" id="categoryCardImage5File" type="file" accept="image/*">
+                        <div id="categoryCardImage5Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </article>
+                      <article class="storefront-card-editor">
+                        <strong class="storefront-slot-label">Category card 6</strong>
+                        <input class="input" id="categoryCardTitle6" type="text" placeholder="Title 6">
+                        <input class="input" id="categoryCardCategory6" type="text" placeholder="Category filter 6">
+                        <input class="input" id="categoryCardImage6File" type="file" accept="image/*">
+                        <div id="categoryCardImage6Preview" class="image-preview-grid storefront-preview-grid"></div>
+                      </article>
+                    </div>
+                  </div>
+
+                  <div class="storefront-group">
+                    <div class="section-head">
+                      <div>
+                        <span class="section-kicker">Featured home products</span>
+                        <h3>Choose what appears on customer home</h3>
+                      </div>
+                    </div>
+                    <div class="form-split">
+                      <input class="input" id="storefrontFeaturedSectionKicker" type="text" placeholder="Section kicker">
+                      <input class="input" id="storefrontFeaturedSectionTitle" type="text" placeholder="Section heading">
+                    </div>
+                    <div id="storefrontFeaturedProducts" class="storefront-featured-list"></div>
+                  </div>
+
+                  <div class="split-actions">
+                    <button class="btn btn-primary" type="submit">Save Storefront</button>
+                  </div>
+                </form>
+                <div id="storefrontStatus" class="status"></div>
+              </article>
+            </div>
           </section>
 
           <section class="admin-panel hidden" data-admin-panel="products">

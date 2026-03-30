@@ -215,6 +215,46 @@ const couponSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const storefrontCategoryCardSchema = new mongoose.Schema(
+  {
+    title: { type: String, trim: true, required: true },
+    category: { type: String, trim: true, default: "" },
+    image: { type: String, trim: true, required: true }
+  },
+  { _id: false }
+);
+
+const storefrontSchema = new mongoose.Schema(
+  {
+    heroEyebrow: { type: String, trim: true, default: "Welcome back" },
+    heroTitle: { type: String, trim: true, default: "Jasmitha Designers" },
+    heroSubtitle: {
+      type: String,
+      trim: true,
+      default: "Start from your home page, explore boutique collections, and then open Products when you want the full shopping catalog."
+    },
+    heroPrimaryLabel: { type: String, trim: true, default: "Open Products" },
+    heroPrimaryHref: { type: String, trim: true, default: "products.html" },
+    heroSecondaryLabel: { type: String, trim: true, default: "My Account" },
+    heroSecondaryHref: { type: String, trim: true, default: "account.html" },
+    heroImages: {
+      type: [{ type: String, trim: true }],
+      default: []
+    },
+    featuredSectionKicker: { type: String, trim: true, default: "Featured" },
+    featuredSectionTitle: { type: String, trim: true, default: "Selected pieces from the catalog." },
+    categoryCards: {
+      type: [storefrontCategoryCardSchema],
+      default: []
+    },
+    featuredProductIds: {
+      type: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
+      default: []
+    }
+  },
+  { timestamps: true }
+);
+
 const orderSchema = new mongoose.Schema(
   {
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
@@ -313,6 +353,7 @@ const CheckoutSession = mongoose.model("CheckoutSession", checkoutSessionSchema)
 const PendingOtp = mongoose.model("PendingOtp", pendingOtpSchema);
 const Review = mongoose.model("Review", reviewSchema);
 const Coupon = mongoose.model("Coupon", couponSchema);
+const Storefront = mongoose.model("Storefront", storefrontSchema);
 
 const starterProducts = [
   {
@@ -363,6 +404,62 @@ const starterCoupons = [
   }
 ];
 
+const defaultStorefrontHeroImages = [
+  "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80",
+  "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80"
+];
+
+const defaultStorefrontCategoryCards = [
+  {
+    title: "Sarees",
+    category: "Sarees",
+    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    title: "Clothing",
+    category: "Clothing",
+    image: "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    title: "Dress Materials",
+    category: "Dress Materials",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    title: "Accessories",
+    category: "Accessories",
+    image: "https://images.unsplash.com/photo-1621184455862-c163dfb30e0f?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    title: "Bags",
+    category: "Bags",
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    title: "Lehengas",
+    category: "Lehengas",
+    image: "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=600&q=80"
+  }
+];
+
+function defaultStorefrontSettings() {
+  return {
+    heroEyebrow: "Welcome back",
+    heroTitle: "Jasmitha Designers",
+    heroSubtitle: "Start from your home page, explore boutique collections, and then open Products when you want the full shopping catalog.",
+    heroPrimaryLabel: "Open Products",
+    heroPrimaryHref: "products.html",
+    heroSecondaryLabel: "My Account",
+    heroSecondaryHref: "account.html",
+    heroImages: [...defaultStorefrontHeroImages],
+    featuredSectionKicker: "Featured",
+    featuredSectionTitle: "Selected pieces from the catalog.",
+    categoryCards: defaultStorefrontCategoryCards.map((card) => ({ ...card })),
+    featuredProductIds: []
+  };
+}
+
 function signToken(user) {
   return jwt.sign({ id: user._id, role: user.role }, JWT_SECRET, { expiresIn: "7d" });
 }
@@ -376,6 +473,116 @@ function sanitizeUser(user) {
     role: user.role,
     addresses: Array.isArray(user.addresses) ? user.addresses : []
   };
+}
+
+function sanitizeStorefrontSettings(doc) {
+  const defaults = defaultStorefrontSettings();
+  const source = doc?.toObject ? doc.toObject() : (doc || {});
+  const heroImages = dedupeImages(Array.isArray(source.heroImages) ? source.heroImages : defaults.heroImages).slice(0, 3);
+  const categoryCards = (Array.isArray(source.categoryCards) ? source.categoryCards : defaults.categoryCards)
+    .map((card, index) => ({
+      title: String(card?.title || defaults.categoryCards[index]?.title || "").trim(),
+      category: String(card?.category || defaults.categoryCards[index]?.category || "").trim(),
+      image: String(card?.image || defaults.categoryCards[index]?.image || "").trim()
+    }))
+    .filter((card) => card.title && card.image)
+    .slice(0, 6);
+
+  return {
+    heroEyebrow: String(source.heroEyebrow || defaults.heroEyebrow).trim(),
+    heroTitle: String(source.heroTitle || defaults.heroTitle).trim(),
+    heroSubtitle: String(source.heroSubtitle || defaults.heroSubtitle).trim(),
+    heroPrimaryLabel: String(source.heroPrimaryLabel || defaults.heroPrimaryLabel).trim(),
+    heroPrimaryHref: String(source.heroPrimaryHref || defaults.heroPrimaryHref).trim(),
+    heroSecondaryLabel: String(source.heroSecondaryLabel || defaults.heroSecondaryLabel).trim(),
+    heroSecondaryHref: String(source.heroSecondaryHref || defaults.heroSecondaryHref).trim(),
+    heroImages: heroImages.length ? heroImages : [...defaults.heroImages],
+    featuredSectionKicker: String(source.featuredSectionKicker || defaults.featuredSectionKicker).trim(),
+    featuredSectionTitle: String(source.featuredSectionTitle || defaults.featuredSectionTitle).trim(),
+    categoryCards: categoryCards.length ? categoryCards : defaults.categoryCards.map((card) => ({ ...card })),
+    featuredProductIds: Array.isArray(source.featuredProductIds) ? source.featuredProductIds.map((id) => String(id)).filter(Boolean) : []
+  };
+}
+
+async function getStorefrontSettingsDoc() {
+  let settings = await Storefront.findOne();
+  if (!settings) {
+    settings = await Storefront.create(defaultStorefrontSettings());
+  }
+  return settings;
+}
+
+function normalizeStorefrontPayload(body = {}) {
+  const defaults = defaultStorefrontSettings();
+  const heroImages = dedupeImages(Array.isArray(body.heroImages) ? body.heroImages : []).slice(0, 3);
+  const categoryCards = (Array.isArray(body.categoryCards) ? body.categoryCards : [])
+    .map((card, index) => ({
+      title: String(card?.title || "").trim(),
+      category: String(card?.category || "").trim(),
+      image: String(card?.image || "").trim()
+    }))
+    .filter((card) => card.title && card.image)
+    .slice(0, 6);
+
+  return {
+    heroEyebrow: String(body.heroEyebrow || defaults.heroEyebrow).trim(),
+    heroTitle: String(body.heroTitle || defaults.heroTitle).trim(),
+    heroSubtitle: String(body.heroSubtitle || defaults.heroSubtitle).trim(),
+    heroPrimaryLabel: String(body.heroPrimaryLabel || defaults.heroPrimaryLabel).trim(),
+    heroPrimaryHref: String(body.heroPrimaryHref || defaults.heroPrimaryHref).trim(),
+    heroSecondaryLabel: String(body.heroSecondaryLabel || defaults.heroSecondaryLabel).trim(),
+    heroSecondaryHref: String(body.heroSecondaryHref || defaults.heroSecondaryHref).trim(),
+    heroImages: heroImages.length ? heroImages : [...defaults.heroImages],
+    featuredSectionKicker: String(body.featuredSectionKicker || defaults.featuredSectionKicker).trim(),
+    featuredSectionTitle: String(body.featuredSectionTitle || defaults.featuredSectionTitle).trim(),
+    categoryCards: categoryCards.length ? categoryCards : defaults.categoryCards.map((card) => ({ ...card })),
+    featuredProductIds: dedupeImages(Array.isArray(body.featuredProductIds) ? body.featuredProductIds.map((id) => String(id)) : [])
+  };
+}
+
+async function resolveStorefrontFeaturedProducts(featuredProductIds = []) {
+  const ids = featuredProductIds.map((id) => String(id)).filter(Boolean);
+  if (ids.length) {
+    const products = await Product.find({ _id: { $in: ids }, available: true });
+    const map = new Map(products.map((product) => [String(product._id), product]));
+    return attachProductReviewSummary(ids.map((id) => map.get(id)).filter(Boolean));
+  }
+
+  const result = await findProductsPage({
+    sort: "featured",
+    limit: 6
+  });
+  return result.items;
+}
+
+async function uploadStorefrontImage(file, folder, index = 0) {
+  if (!cloudinaryConfigured) {
+    throw new Error("Cloudinary is required for storefront image uploads. Add Cloudinary keys in backend/.env first.");
+  }
+
+  const baseName = path.parse(file.originalname || `storefront-${Date.now()}-${index}`).name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40) || `storefront-${Date.now()}-${index}`;
+
+  const result = await new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder,
+        resource_type: "image",
+        public_id: `${Date.now()}-${index}-${baseName}`,
+        overwrite: false
+      },
+      (error, uploadResult) => {
+        if (error) reject(error);
+        else resolve(uploadResult);
+      }
+    );
+    stream.end(file.buffer);
+  });
+
+  return result.secure_url;
 }
 
 function normalizeStockQty(value, fallback = 0) {
@@ -1167,6 +1374,15 @@ async function seedData() {
         }
       }
     );
+  }
+
+  const storefront = await Storefront.findOne();
+  if (!storefront) {
+    const featuredProducts = await Product.find({ featured: true, available: true }).sort({ createdAt: -1 }).limit(6).select("_id");
+    await Storefront.create({
+      ...defaultStorefrontSettings(),
+      featuredProductIds: featuredProducts.map((product) => product._id)
+    });
   }
 }
 
@@ -2233,6 +2449,71 @@ app.get("/products/filter-options", async (req, res) => {
   }
 });
 
+app.get("/storefront-settings", async (_req, res) => {
+  try {
+    const settings = sanitizeStorefrontSettings(await getStorefrontSettingsDoc());
+    const featuredProducts = await resolveStorefrontFeaturedProducts(settings.featuredProductIds);
+    res.json({
+      ...settings,
+      featuredProducts
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to load storefront settings" });
+  }
+});
+
+app.get("/admin/storefront-settings", requireAuth, requireAdmin, async (_req, res) => {
+  try {
+    const settings = sanitizeStorefrontSettings(await getStorefrontSettingsDoc());
+    res.json(settings);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to load storefront settings" });
+  }
+});
+
+app.put("/admin/storefront-settings", requireAuth, requireAdmin, upload.any(), async (req, res) => {
+  try {
+    const rawPayload = req.body?.storefrontData ? JSON.parse(req.body.storefrontData) : req.body;
+    const payload = normalizeStorefrontPayload(rawPayload);
+    const files = Array.isArray(req.files) ? req.files : [];
+
+    for (let index = 1; index <= 3; index += 1) {
+      const heroFile = files.find((file) => file.fieldname === `heroImageFile${index}`);
+      if (heroFile) {
+        payload.heroImages[index - 1] = await uploadStorefrontImage(heroFile, "jasmitha-fashions/storefront/hero", index);
+      }
+    }
+
+    payload.heroImages = dedupeImages(payload.heroImages).slice(0, 3);
+
+    for (let index = 1; index <= Math.min(payload.categoryCards.length, 6); index += 1) {
+      const categoryFile = files.find((file) => file.fieldname === `categoryCardImageFile${index}`);
+      if (categoryFile) {
+        payload.categoryCards[index - 1].image = await uploadStorefrontImage(categoryFile, "jasmitha-fashions/storefront/categories", index);
+      }
+    }
+
+    const validFeaturedIds = payload.featuredProductIds.length
+      ? await Product.find({ _id: { $in: payload.featuredProductIds } }).distinct("_id")
+      : [];
+    payload.featuredProductIds = validFeaturedIds.map((id) => String(id));
+
+    const existing = await getStorefrontSettingsDoc();
+    existing.set(payload);
+    await existing.save();
+
+    res.json({
+      message: "Storefront updated successfully",
+      settings: sanitizeStorefrontSettings(existing)
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ message: error.message || "Failed to update storefront settings" });
+  }
+});
+
 app.get("/admin/products", requireAuth, requireAdmin, async (req, res) => {
   try {
     const result = await findProductsPage({
@@ -2249,6 +2530,18 @@ app.get("/admin/products", requireAuth, requireAdmin, async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Failed to load admin products" });
+  }
+});
+
+app.get("/admin/products/options", requireAuth, requireAdmin, async (_req, res) => {
+  try {
+    const products = await Product.find()
+      .sort({ createdAt: -1 })
+      .select("_id name category image featured available");
+    res.json(products);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to load product options" });
   }
 });
 
