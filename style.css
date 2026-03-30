@@ -120,6 +120,20 @@ button { border: 0; cursor: pointer; }
 .header-icon-link:hover .header-icon-shell {
   background: rgba(255, 247, 240, 0.16);
 }
+
+.shop-desktop-icons {
+  gap: 10px;
+}
+
+.shop-desktop-icons .header-icon-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.shop-logout-button {
+  margin-left: 6px;
+}
 .shop-mobile-bar,
 .shop-mobile-drawer {
   display: none;
@@ -447,6 +461,10 @@ button { border: 0; cursor: pointer; }
 
 .homepage-showcase-copy .mini-link {
   color: #f7f0e7;
+}
+
+.shop-desktop-showcase {
+  padding-top: 24px;
 }
 .shop-category-strip {
   display: flex;

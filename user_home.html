@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260330c">
+  <link rel="stylesheet" href="style.css?v=20260330e">
 </head>
 <body>
   <div class="page-shell">
@@ -48,25 +48,59 @@
           <span class="brand-mark">Jasmitha</span>
           <span class="brand-tag">Fashions Boutique</span>
         </a>
-        <nav class="top-nav">
+        <nav class="top-nav homepage-top-nav">
           <a data-home-link href="index.html">Home</a>
           <a class="active" href="user_home.html">Shop</a>
-          <a href="account.html">Wishlist</a>
-          <a href="cart.html">Cart</a>
-          <a href="account.html">Account</a>
+          <a href="#clothing">Clothing</a>
+          <a href="#accessories">Accessories</a>
+          <a href="#best-sellers">Best Sellers</a>
         </nav>
-        <div class="header-actions">
-          <a class="btn btn-secondary" href="user_home.html">Shop</a>
-          <a class="btn btn-ghost" href="account.html">Wishlist <span class="count-pill">(<span data-wishlist-count>0</span>)</span></a>
-          <a class="btn btn-secondary" href="cart.html">Cart <span class="count-pill">(<span data-cart-count>0</span>)</span></a>
-          <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
-          <button class="btn btn-primary" id="logoutButton" type="button">Logout</button>
+        <div class="header-actions homepage-header-actions shop-desktop-icons">
+          <button class="header-icon-link" id="shopDesktopSearchButton" type="button" aria-label="Search products">
+            <span class="header-icon-shell">&#9906;</span>
+          </button>
+          <a class="header-icon-link" href="account.html" aria-label="Wishlist">
+            <span class="header-icon-shell">&#9825;</span>
+          </a>
+          <a class="header-icon-link" href="cart.html" aria-label="Cart">
+            <span class="header-icon-shell">&#128717;</span>
+          </a>
+          <a class="header-icon-link" href="account.html" aria-label="My account">
+            <span class="header-icon-shell">&#128100;</span>
+          </a>
+          <button class="btn btn-primary shop-logout-button" id="logoutButton" type="button">Logout</button>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="section">
+      <section class="section shop-desktop-showcase">
+        <div class="container hero-grid">
+          <div class="hero-copy homepage-hero-copy">
+            <span class="eyebrow">Boutique Edit</span>
+            <h1>Jasmitha Designers</h1>
+            <p>Discover sarees, clothing, jewellery, and statement accessories styled with a boutique finish for weddings, festive dressing, and standout family occasions.</p>
+            <div class="homepage-hero-links">
+              <a href="#best-sellers">Best Sellers</a>
+              <a href="#clothing">Clothing</a>
+              <a href="#accessories">Accessories</a>
+            </div>
+          </div>
+          <div class="hero-card homepage-hero-collage">
+            <article class="hero-collage-card hero-collage-card-tall">
+              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80" alt="Boutique saree styling">
+            </article>
+            <article class="hero-collage-card hero-collage-card-wide">
+              <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80" alt="Festive fashion collection">
+            </article>
+            <article class="hero-collage-card hero-collage-card-medium">
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Jewellery and ethnic styling">
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="clothing">
         <div class="container">
           <div class="shop-category-strip">
             <a class="shop-category-bubble" href="#" data-category-quick="Sarees"><span>S</span><strong>Sarees</strong></a>
@@ -128,7 +162,7 @@
 
           <div id="productGrid" class="product-grid"></div>
 
-          <div class="pagination-bar">
+          <div class="pagination-bar" id="best-sellers">
             <div>
               <div id="pageInfo" class="result-count"></div>
               <div id="paginationSummary" class="product-meta"></div>

@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const mobileDrawer = document.getElementById("shopMobileDrawer");
   const mobileDrawerClose = document.getElementById("shopMobileDrawerClose");
   const searchButton = document.getElementById("shopSearchButton");
+  const desktopSearchButton = document.getElementById("shopDesktopSearchButton");
   const filterToolbar = document.getElementById("shopFilterToolbar");
   const filterCloseButton = document.getElementById("shopFilterCloseButton");
 
@@ -59,6 +60,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
+    document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => inputs.search.focus(), 180);
+  });
+
+  desktopSearchButton?.addEventListener("click", () => {
     document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(() => inputs.search.focus(), 180);
   });

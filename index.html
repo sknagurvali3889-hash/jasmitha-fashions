@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260330d">
+  <link rel="stylesheet" href="style.css?v=20260330e">
 </head>
 <body>
   <div class="page-shell">
@@ -18,26 +18,17 @@
           <span class="brand-mark">Jasmitha</span>
           <span class="brand-tag">Fashions Boutique</span>
         </a>
-        <nav class="top-nav homepage-top-nav">
+        <nav class="top-nav">
           <a class="active" href="index.html">Home</a>
+          <a href="#collections">Collections</a>
+          <a href="#why-us">Why Us</a>
           <a href="user_home.html">Shop</a>
-          <a href="#clothing">Clothing</a>
-          <a href="#accessories">Accessories</a>
-          <a href="#best-sellers">Best Sellers</a>
         </nav>
-        <div class="header-actions homepage-header-actions">
-          <a class="header-icon-link" href="user_home.html" aria-label="Search products">
-            <span class="header-icon-shell">&#9906;</span>
-          </a>
-          <a class="header-icon-link" data-session-link="account.html" href="login.html" aria-label="Wishlist">
-            <span class="header-icon-shell">&#9825;</span>
-          </a>
-          <a class="header-icon-link" data-session-link="cart.html" href="login.html" aria-label="Cart">
-            <span class="header-icon-shell">&#128717;</span>
-          </a>
-          <a class="header-icon-link" data-session-link="account.html" href="login.html" aria-label="Login or account">
-            <span class="header-icon-shell">&#128100;</span>
-          </a>
+        <div class="header-actions">
+          <a class="btn btn-ghost hidden" data-auth-only href="account.html">Account</a>
+          <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
+          <a class="btn btn-secondary" data-guest-only href="login.html">Login</a>
+          <a class="btn btn-primary" data-guest-only href="register.html">Create Account</a>
         </div>
       </div>
     </header>
@@ -45,94 +36,54 @@
     <main>
       <section class="hero">
         <div class="container hero-grid">
-          <div class="hero-copy homepage-hero-copy">
-            <span class="eyebrow">Boutique Edit</span>
-            <h1>Jasmitha Designers</h1>
-            <p>Discover sarees, clothing, jewellery, and statement accessories styled with a softer boutique finish for weddings, festive dressing, and standout family occasions.</p>
+          <div class="hero-copy">
+            <span class="eyebrow">Curated Occasion Wear</span>
+            <h1>Dress every celebration with confidence.</h1>
+            <p>Jasmitha Fashions brings together rich sarees, bridal jewellery, modern festive wear, and elegant details that feel ready for weddings, gifting, and everyday style upgrades.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="user_home.html">Shop Now</a>
-              <a class="btn btn-secondary" href="login.html">Login with OTP</a>
+              <a class="btn btn-primary" href="user_home.html">Explore Collection</a>
+              <a class="btn btn-secondary" href="register.html">Join the Boutique</a>
             </div>
-            <div class="homepage-hero-links">
-              <a href="#best-sellers">Best Sellers</a>
-              <a href="#clothing">Clothing</a>
-              <a href="#accessories">Accessories</a>
+            <div class="hero-metrics">
+              <div class="metric"><strong>150+</strong><span class="stat-label">Boutique-inspired styles</span></div>
+              <div class="metric"><strong>24 hrs</strong><span class="stat-label">Fast order response</span></div>
+              <div class="metric"><strong>100%</strong><span class="stat-label">Festive styling energy</span></div>
             </div>
           </div>
-          <div class="hero-card homepage-hero-collage">
-            <article class="hero-collage-card hero-collage-card-tall">
-              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80" alt="Boutique saree styling">
-            </article>
-            <article class="hero-collage-card hero-collage-card-wide">
-              <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80" alt="Festive fashion collection">
-            </article>
-            <article class="hero-collage-card hero-collage-card-medium">
-              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Jewellery and ethnic styling">
-            </article>
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80" alt="Model wearing an elegant saree">
+            <div class="hero-card-copy">
+              <h2>Wedding season, handled beautifully.</h2>
+              <p>From temple jewellery to silk drapes and statement accessories, the boutique is shaped around standout Indian fashion moments.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="clothing">
+      <section class="section">
         <div class="container">
           <div class="section-head">
             <div>
               <span class="section-kicker">Signature Categories</span>
-              <h2 class="section-heading">Shop boutique favourites by category.</h2>
+              <h2 class="section-heading">Made for the moments people remember.</h2>
             </div>
           </div>
-          <div class="homepage-category-row">
-            <article class="homepage-category-card">
-              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Sarees">
-              <h3>Sarees</h3>
-            </article>
-            <article class="homepage-category-card">
-              <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=600&q=80" alt="Clothing">
-              <h3>Dresses</h3>
-            </article>
-            <article class="homepage-category-card">
-              <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80" alt="Dress materials">
-              <h3>Dress Materials</h3>
-            </article>
-            <article class="homepage-category-card">
-              <img src="https://images.unsplash.com/photo-1621184455862-c163dfb30e0f?auto=format&fit=crop&w=600&q=80" alt="Accessories">
-              <h3>Accessories</h3>
-            </article>
-            <article class="homepage-category-card">
-              <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Bags">
-              <h3>Bags</h3>
-            </article>
-            <article class="homepage-category-card">
-              <img src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=600&q=80" alt="Lehengas">
-              <h3>Lehengas</h3>
-            </article>
+          <div class="category-grid">
+            <article class="panel"><span class="icon-badge">S</span><h3 class="panel-title">Sarees</h3><p class="section-copy">Statement drapes with festive color, woven detail, and elegant movement for family events and receptions.</p></article>
+            <article class="panel"><span class="icon-badge">J</span><h3 class="panel-title">Jewellery</h3><p class="section-copy">Layered bridal sets, earrings, necklaces, and bangles selected to elevate traditional and modern looks.</p></article>
+            <article class="panel"><span class="icon-badge">F</span><h3 class="panel-title">Festive Wear</h3><p class="section-copy">Kurtis, gowns, and lehengas that balance comfort, richness, and boutique presentation.</p></article>
           </div>
         </div>
       </section>
 
-      <section class="section homepage-split-showcase" id="accessories">
-        <div class="container homepage-showcase-grid">
-          <article class="homepage-showcase-panel">
-            <img src="https://images.unsplash.com/photo-1610030457476-23e3162e4f68?auto=format&fit=crop&w=900&q=80" alt="Saree model">
-          </article>
-          <article class="homepage-showcase-copy">
-            <h2>Sarees<br>Clothing<br>Jewellery</h2>
-            <a class="mini-link" href="user_home.html">Explore the collection</a>
-          </article>
-          <article class="homepage-showcase-panel">
-            <img src="https://images.unsplash.com/photo-1583391733981-8495002b61f2?auto=format&fit=crop&w=900&q=80" alt="Traditional styling">
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="best-sellers">
+      <section class="section" id="collections">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Best Sellers</span>
+              <span class="section-kicker">Featured Products</span>
               <h2 class="section-heading">A polished preview of the collection.</h2>
             </div>
-            <a class="mini-link" href="user_home.html">Shop all</a>
+            <a class="mini-link" href="user_home.html">View full shop</a>
           </div>
           <div id="featuredProducts" class="product-grid"></div>
         </div>
@@ -169,7 +120,7 @@
     </footer>
   </div>
 
-  <script src="script.js?v=20260330d"></script>
-  <script src="homepage.js?v=20260330d"></script>
+  <script src="script.js?v=20260330e"></script>
+  <script src="homepage.js?v=20260330e"></script>
 </body>
 </html>
