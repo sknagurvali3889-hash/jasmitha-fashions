@@ -221,21 +221,24 @@ const JFApp = (() => {
     if (!shouldRenderStorefrontChrome() || document.querySelector("[data-mobile-bottom-nav]")) return;
 
     const active = storefrontPageKey();
+    const hash = window.location.hash || "";
+    const homeActive = active === "home" || (active === "shop" && hash !== "#productGrid");
+    const productsActive = active === "shop" && hash === "#productGrid";
     const nav = document.createElement("nav");
     nav.className = "mobile-bottom-nav";
     nav.setAttribute("data-mobile-bottom-nav", "true");
     nav.innerHTML = `
-      <a class="mobile-bottom-link ${active === "home" ? "active" : ""}" href="${pageUrl(homePageForCurrentUser())}">
+      <a class="mobile-bottom-link ${homeActive ? "active" : ""}" href="${pageUrl(homePageForCurrentUser())}">
         <span class="mobile-bottom-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5v8a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </span>
         <span>Home</span>
       </a>
-      <a class="mobile-bottom-link ${active === "shop" ? "active" : ""}" href="${pageUrl("user_home.html")}">
+      <a class="mobile-bottom-link ${productsActive ? "active" : ""}" href="${pageUrl("user_home.html")}#productGrid">
         <span class="mobile-bottom-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.2 10.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8a3 3 0 1 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </span>
-        <span>Shop</span>
+        <span>Products</span>
       </a>
       <a class="mobile-bottom-link ${active === "cart" ? "active" : ""}" href="${pageUrl("cart.html")}">
         <span class="mobile-bottom-icon">
@@ -270,9 +273,12 @@ const JFApp = (() => {
       const currentY = window.scrollY;
       const delta = currentY - lastY;
       const nearTop = currentY < 32;
+      const nearBottom = window.innerHeight + currentY >= document.documentElement.scrollHeight - 24;
 
       if (nearTop) {
         nav.classList.add("is-hidden");
+      } else if (nearBottom) {
+        nav.classList.remove("is-hidden");
       } else if (delta > 6) {
         nav.classList.remove("is-hidden");
       } else if (delta < -6) {
