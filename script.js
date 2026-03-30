@@ -268,10 +268,17 @@ const JFApp = (() => {
       }
 
       const currentY = window.scrollY;
-      const scrollingDown = currentY > lastY;
-      const nearTop = currentY < 24;
+      const delta = currentY - lastY;
+      const nearTop = currentY < 32;
 
-      nav.classList.toggle("is-hidden", !scrollingDown || nearTop);
+      if (nearTop) {
+        nav.classList.add("is-hidden");
+      } else if (delta > 6) {
+        nav.classList.remove("is-hidden");
+      } else if (delta < -6) {
+        nav.classList.add("is-hidden");
+      }
+
       lastY = currentY;
     };
 

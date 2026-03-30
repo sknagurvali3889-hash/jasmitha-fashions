@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function toggleFilters(forceOpen) {
-    if (!filterToolbar || window.innerWidth > 640) return;
+    if (!filterToolbar) return;
     const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !filterToolbar.classList.contains("is-open");
     filterToolbar.classList.toggle("is-open", shouldOpen);
     document.body.classList.toggle("filters-open", shouldOpen);
@@ -55,21 +55,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   searchButton?.addEventListener("click", () => {
-    if (window.innerWidth <= 640) {
-      toggleFilters(true);
-      return;
-    }
-
-    document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(() => inputs.search.focus(), 180);
+    toggleFilters(true);
   });
 
-  desktopSearchButton?.addEventListener("click", () => {
-    document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(() => inputs.search.focus(), 180);
-  });
+  desktopSearchButton?.addEventListener("click", () => toggleFilters(true));
 
   filterCloseButton?.addEventListener("click", () => toggleFilters(false));
+  document.addEventListener("click", (event) => {
+    if (!filterToolbar?.classList.contains("is-open")) return;
+    if (filterToolbar.contains(event.target) || searchButton?.contains(event.target) || desktopSearchButton?.contains(event.target)) return;
+    toggleFilters(false);
+  });
 
   let currentPage = 1;
   let lastPagination = null;
@@ -227,6 +223,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       event.preventDefault();
       inputs.category.value = button.dataset.categoryQuick;
       fetchPage({ reset: true });
+      if (window.innerWidth <= 640) {
+        toggleFilters(false);
+      }
     });
   });
 
@@ -238,7 +237,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   window.addEventListener("resize", () => {
     if (window.innerWidth > 640) {
-      filterToolbar?.classList.remove("is-open");
       document.body.classList.remove("filters-open");
     }
   });
