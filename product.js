@@ -1,6 +1,14 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("productDetail");
   const reviewsContainer = document.getElementById("productReviews");
+  const relatedProductsContainer = document.getElementById("relatedProducts");
+  const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const mobileDrawerClose = document.getElementById("mobileDrawerClose");
+  const whatsappLink = document.getElementById("productWhatsappLink");
+  const mobileStickyAction = document.getElementById("mobileStickyAction");
+  const mobileStickyName = document.getElementById("mobileStickyName");
+  const mobileStickyAddToCart = document.getElementById("mobileStickyAddToCart");
   const params = new URLSearchParams(window.location.search);
   const productId = params.get("id");
 
@@ -19,6 +27,26 @@ document.addEventListener("DOMContentLoaded", async () => {
     ? product.images
     : [JFApp.productPrimaryImage(product)].filter(Boolean);
   const inStock = product.available && (product.stockQty === undefined || product.stockQty === null || Number(product.stockQty) > 0);
+
+  mobileStickyName.textContent = product.name;
+  if (whatsappLink) {
+    const shareText = encodeURIComponent(`Check this out on Jasmitha Fashions: ${product.name} - ${window.location.href}`);
+    whatsappLink.href = `https://wa.me/?text=${shareText}`;
+  }
+
+  function toggleDrawer(forceOpen) {
+    const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : mobileDrawer.classList.contains("hidden");
+    mobileDrawer.classList.toggle("hidden", !shouldOpen);
+    document.body.classList.toggle("drawer-open", shouldOpen);
+  }
+
+  mobileMenuToggle?.addEventListener("click", () => toggleDrawer(true));
+  mobileDrawerClose?.addEventListener("click", () => toggleDrawer(false));
+  mobileDrawer?.addEventListener("click", (event) => {
+    if (event.target === mobileDrawer) {
+      toggleDrawer(false);
+    }
+  });
 
   function renderStars(rating) {
     const rounded = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
@@ -144,6 +172,35 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  async function loadRelatedProducts() {
+    try {
+      const products = await JFApp.fetchProducts(true);
+      const related = products
+        .filter((item) => String(item._id) !== String(product._id))
+        .filter((item) => !product.category || item.category === product.category)
+        .slice(0, 4);
+
+      if (!related.length) {
+        relatedProductsContainer.innerHTML = "";
+        return;
+      }
+
+      relatedProductsContainer.innerHTML = `
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Related products</span>
+            <h2 class="section-heading">You may also like</h2>
+          </div>
+        </div>
+        <div class="product-grid"></div>
+      `;
+      const grid = relatedProductsContainer.querySelector(".product-grid");
+      JFApp.renderProducts(grid, related, "No related products yet.");
+    } catch (_error) {
+      relatedProductsContainer.innerHTML = "";
+    }
+  }
+
   container.innerHTML = `
     <article class="product-detail-media">
       <img id="productMainImage" src="${gallery[0]}" alt="${product.name}">
@@ -179,7 +236,30 @@ document.addEventListener("DOMContentLoaded", async () => {
         <button id="detailAddToCart" class="btn ${inStock ? "btn-primary" : "btn-secondary"}" type="button" ${inStock ? "" : "disabled"}>
           ${inStock ? "Add to Cart" : "Sold Out"}
         </button>
-        <a class="btn btn-secondary" href="${JFApp.pageUrl("user_home.html")}">Back to Shop</a>
+        <a class="btn btn-secondary" href="${JFApp.pageUrl("products.html")}">Back to Products</a>
+      </div>
+      <div class="product-service-strip">
+        <article class="service-chip-card"><strong>Free Shipping</strong><span>On selected festive edits</span></article>
+        <article class="service-chip-card"><strong>Customer Support</strong><span>Quick help for every order</span></article>
+        <article class="service-chip-card"><strong>Easy Returns</strong><span>Simple support if something feels off</span></article>
+      </div>
+      <div class="promo-strip">
+        <strong>Style more, save more.</strong>
+        <span>Use your wishlist and offers to plan festive shopping beautifully.</span>
+      </div>
+      <div class="detail-accordion-list">
+        <details class="detail-accordion" open>
+          <summary>Description</summary>
+          <div class="detail-accordion-body">${product.description || "Designed for festive dressing, gifting, and special moments."}</div>
+        </details>
+        <details class="detail-accordion">
+          <summary>Return & Exchange</summary>
+          <div class="detail-accordion-body">Contact support within 7 days if you receive a damaged or incorrect item and we will help with the next step.</div>
+        </details>
+        <details class="detail-accordion">
+          <summary>Shipping & Delivery</summary>
+          <div class="detail-accordion-body">Orders are prepared carefully and shared with delivery updates after confirmation. Delivery timing can vary by location.</div>
+        </details>
       </div>
       <div id="detailStatus" class="status"></div>
     </article>
@@ -189,6 +269,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   const wishlistButton = document.getElementById("detailWishlistButton");
   const status = document.getElementById("detailStatus");
   const mainImage = document.getElementById("productMainImage");
+
+  function addCurrentProductToCart() {
+    if (!JFApp.getUser()) {
+      window.location.href = JFApp.pageUrl("login.html");
+      return;
+    }
+
+    if (JFApp.addToCart(product)) {
+      status.textContent = "Added to cart.";
+      status.className = "status success";
+    } else {
+      status.textContent = "This product is unavailable.";
+      status.className = "status error";
+    }
+  }
 
   container.querySelectorAll("[data-product-thumb]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -212,20 +307,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     status.className = "status success";
   });
 
-  addButton?.addEventListener("click", () => {
-    if (!JFApp.getUser()) {
-      window.location.href = JFApp.pageUrl("login.html");
-      return;
-    }
+  addButton?.addEventListener("click", addCurrentProductToCart);
+  mobileStickyAddToCart?.addEventListener("click", addCurrentProductToCart);
 
-    if (JFApp.addToCart(product)) {
-      status.textContent = "Added to cart.";
-      status.className = "status success";
-    } else {
-      status.textContent = "This product is unavailable.";
-      status.className = "status error";
-    }
-  });
+  function syncStickyBar() {
+    if (!mobileStickyAction) return;
+    const shouldShow = window.innerWidth <= 640;
+    mobileStickyAction.classList.toggle("hidden", !shouldShow);
+  }
+
+  syncStickyBar();
+  window.addEventListener("resize", syncStickyBar);
 
   await loadReviews();
+  await loadRelatedProducts();
 });

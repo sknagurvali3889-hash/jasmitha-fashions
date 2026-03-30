@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Jasmitha Fashions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260330f">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="shop-mobile-bar">
+      <button class="mobile-icon-button shop-mobile-menu" id="shopMobileMenuToggle" type="button" aria-label="Open menu">&#9776;</button>
+      <a class="shop-mobile-brand" data-home-link href="index.html">Jasmitha Fashions</a>
+      <div class="shop-mobile-actions">
+        <button class="mobile-icon-button" id="shopSearchButton" type="button" aria-label="Search products">&#9906;</button>
+        <a class="mobile-icon-button whatsapp-icon-button" href="https://wa.me/918179605189" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4.2a7.8 7.8 0 0 0-6.66 11.86L4.2 19.8l3.86-1.1A7.8 7.8 0 1 0 12 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.38 9.54c.18-.4.38-.41.56-.42h.48c.13 0 .32.05.49.42.16.37.55 1.28.6 1.37.05.09.08.2.02.31-.06.12-.09.2-.19.3-.1.1-.21.22-.3.3-.1.09-.2.18-.08.35.11.18.5.83 1.07 1.35.73.65 1.34.85 1.53.94.19.09.3.08.41-.05.12-.12.46-.54.58-.73.12-.2.25-.16.42-.1.17.06 1.08.5 1.27.59.18.09.3.14.35.22.04.08.04.47-.1.92-.13.45-.79.87-1.09.91-.28.04-.64.06-1.04-.08-.24-.08-.55-.18-.95-.35-1.67-.72-2.77-2.4-2.85-2.5-.08-.11-.68-.9-.68-1.72s.43-1.22.58-1.39Z" fill="currentColor"/>
+          </svg>
+        </a>
+        <a class="mobile-icon-button" href="cart.html" aria-label="Open cart">&#128717;</a>
+      </div>
+    </div>
+
+    <aside class="shop-mobile-drawer hidden" id="shopMobileDrawer">
+      <div class="shop-mobile-drawer-card">
+        <div class="shop-mobile-drawer-head">
+          <strong>Jasmitha Fashions</strong>
+          <button class="mobile-icon-button" id="shopMobileDrawerClose" type="button" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="shop-mobile-drawer-nav">
+          <a data-home-link href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="account.html">My Account</a>
+          <a href="cart.html">Cart</a>
+        </nav>
+      </div>
+    </aside>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" data-home-link href="index.html">
+          <span class="brand-mark">Jasmitha</span>
+          <span class="brand-tag">Fashions Boutique</span>
+        </a>
+        <nav class="top-nav homepage-top-nav">
+          <a data-home-link href="index.html">Home</a>
+          <a class="active" href="products.html">Products</a>
+          <a href="#clothing">Clothing</a>
+          <a href="#accessories">Accessories</a>
+          <a href="#best-sellers">Best Sellers</a>
+        </nav>
+        <div class="header-actions homepage-header-actions shop-desktop-icons">
+          <button class="header-icon-link" id="shopDesktopSearchButton" type="button" aria-label="Search products">
+            <span class="header-icon-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.2 16.2 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <a class="header-icon-link" href="account.html" aria-label="Wishlist">
+            <span class="header-icon-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2 5.7 13.9a4.4 4.4 0 0 1 6.2-6.2L12 8.8l.1-.1a4.4 4.4 0 1 1 6.2 6.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <a class="header-icon-link" href="cart.html" aria-label="Cart">
+            <span class="header-icon-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h11.6l-1.3 8.8a1 1 0 0 1-1 .8H9.1a1 1 0 0 1-1-.8L7 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8a3 3 0 1 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </a>
+          <a class="header-icon-link" href="account.html" aria-label="My account">
+            <span class="header-icon-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19a6.7 6.7 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </a>
+          <button class="btn btn-primary shop-logout-button" id="logoutButton" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section shop-desktop-showcase">
+        <div class="container hero-grid">
+          <div class="hero-copy homepage-hero-copy">
+            <span class="eyebrow">Products</span>
+            <h1>Jasmitha Products</h1>
+            <p>Browse the full collection in one place, from sarees and occasion wear to jewellery and accessories.</p>
+            <div class="homepage-hero-links">
+              <a href="#best-sellers">Best Sellers</a>
+              <a href="#clothing">Clothing</a>
+              <a href="#accessories">Accessories</a>
+            </div>
+          </div>
+          <div class="hero-card homepage-hero-collage">
+            <article class="hero-collage-card hero-collage-card-tall">
+              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80" alt="Boutique saree styling">
+            </article>
+            <article class="hero-collage-card hero-collage-card-wide">
+              <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80" alt="Festive fashion collection">
+            </article>
+            <article class="hero-collage-card hero-collage-card-medium">
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Jewellery and ethnic styling">
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="clothing">
+        <div class="container">
+          <div class="shop-category-strip">
+            <a class="shop-category-bubble" href="#" data-category-quick="Sarees"><span>S</span><strong>Sarees</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Jewellery"><span>J</span><strong>Jewellery</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Lehengas"><span>L</span><strong>Lehengas</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Kurtis"><span>K</span><strong>Kurtis</strong></a>
+            <a class="shop-category-bubble" href="#" data-category-quick="Accessories"><span>A</span><strong>Accessories</strong></a>
+          </div>
+
+          <div class="product-toolbar shop-toolbar-card" id="shopFilterToolbar">
+            <div class="shop-filter-mobile-head">
+              <strong>Search & Filters</strong>
+              <button class="mobile-icon-button shop-filter-close" id="shopFilterCloseButton" type="button" aria-label="Close filters">&times;</button>
+            </div>
+            <input id="searchInput" class="input" type="search" placeholder="Search sarees, jewellery, kurtis, lehengas...">
+            <select id="categoryFilter" class="select">
+              <option value="">All categories</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Sarees">Sarees</option>
+              <option value="Kurtis">Kurtis</option>
+              <option value="Lehengas">Lehengas</option>
+              <option value="Gowns">Gowns</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+            <select id="sizeFilter" class="select">
+              <option value="">All sizes</option>
+              <option value="Free Size">Free Size</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="2.4">2.4</option>
+            </select>
+            <select id="priceFilter" class="select">
+              <option value="">Any price</option>
+              <option value="1000">Up to 1,000</option>
+              <option value="2500">Up to 2,500</option>
+              <option value="4000">Up to 4,000</option>
+              <option value="6000">Up to 6,000</option>
+            </select>
+            <select id="sortFilter" class="select">
+              <option value="newest">Newest arrivals</option>
+              <option value="featured">Featured first</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top rated</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+            <select id="pageSizeFilter" class="select">
+              <option value="24">24 per page</option>
+              <option value="12">12 per page</option>
+              <option value="36">36 per page</option>
+            </select>
+            <button id="clearFiltersButton" class="btn btn-secondary" type="button">Clear Filters</button>
+          </div>
+
+          <div class="shop-toolbar-meta">
+            <div id="resultCount" class="result-count"></div>
+            <div id="activeFilters" class="chip-row"></div>
+          </div>
+
+          <div id="productGrid" class="product-grid"></div>
+
+          <div class="pagination-bar" id="best-sellers">
+            <div>
+              <div id="pageInfo" class="result-count"></div>
+              <div id="paginationSummary" class="product-meta"></div>
+            </div>
+            <div class="split-actions">
+              <button id="loadMoreButton" class="btn btn-primary" type="button">Load More</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js?v=20260330f"></script>
+  <script src="products.js?v=20260330f"></script>
+</body>
+</html>

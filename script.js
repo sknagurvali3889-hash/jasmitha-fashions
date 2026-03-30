@@ -147,15 +147,16 @@ const JFApp = (() => {
   function storefrontPageKey() {
     const path = window.location.pathname.split("/").pop() || "index.html";
     if (path === "" || path === "index.html") return "home";
-    if (path === "user_home.html") return "shop";
+    if (path === "user_home.html") return "home";
+    if (path === "products.html") return "products";
     if (path === "cart.html") return "cart";
     if (path === "account.html") return "account";
-    if (path === "product.html") return "shop";
+    if (path === "product.html") return "products";
     return "";
   }
 
   function shouldRenderStorefrontChrome() {
-    return ["home", "shop", "cart", "account"].includes(storefrontPageKey());
+    return ["home", "products", "cart", "account"].includes(storefrontPageKey());
   }
 
   function ensureBoutiqueFooter() {
@@ -185,7 +186,7 @@ const JFApp = (() => {
               <summary>Quick link</summary>
               <div class="boutique-footer-links">
                 <a href="${pageUrl(homePageForCurrentUser())}">Home</a>
-                <a href="${pageUrl("user_home.html")}">Shop</a>
+                <a href="${pageUrl("products.html")}">Products</a>
                 <a href="${pageUrl("cart.html")}">Cart</a>
                 <a href="${pageUrl("account.html")}">Account</a>
               </div>
@@ -201,9 +202,9 @@ const JFApp = (() => {
             <details class="boutique-footer-section">
               <summary>Discover</summary>
               <div class="boutique-footer-links">
-                <a href="${pageUrl("user_home.html")}">New arrivals</a>
-                <a href="${pageUrl("user_home.html")}">Festive wear</a>
-                <a href="${pageUrl("user_home.html")}">Jewellery</a>
+                <a href="${pageUrl("products.html")}">New arrivals</a>
+                <a href="${pageUrl("products.html")}">Festive wear</a>
+                <a href="${pageUrl("products.html")}">Jewellery</a>
               </div>
             </details>
           </div>
@@ -221,9 +222,8 @@ const JFApp = (() => {
     if (!shouldRenderStorefrontChrome() || document.querySelector("[data-mobile-bottom-nav]")) return;
 
     const active = storefrontPageKey();
-    const hash = window.location.hash || "";
-    const homeActive = active === "home" || (active === "shop" && hash !== "#productGrid");
-    const productsActive = active === "shop" && hash === "#productGrid";
+    const homeActive = active === "home";
+    const productsActive = active === "products";
     const nav = document.createElement("nav");
     nav.className = "mobile-bottom-nav";
     nav.setAttribute("data-mobile-bottom-nav", "true");
@@ -234,7 +234,7 @@ const JFApp = (() => {
         </span>
         <span>Home</span>
       </a>
-      <a class="mobile-bottom-link ${productsActive ? "active" : ""}" href="${pageUrl("user_home.html")}#productGrid">
+      <a class="mobile-bottom-link ${productsActive ? "active" : ""}" href="${pageUrl("products.html")}">
         <span class="mobile-bottom-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.2 10.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8a3 3 0 1 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </span>

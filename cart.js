@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTotals();
 
     if (!cart.length) {
-      cartList.innerHTML = `<div class="empty-state"><h2>Your cart is empty</h2><p>Add a few boutique pieces and they will appear here.</p><div class="split-actions"><a class="btn btn-primary" href="user_home.html">Browse Products</a></div></div>`;
+      cartList.innerHTML = `<div class="empty-state"><h2>Your cart is empty</h2><p>Add a few boutique pieces and they will appear here.</p><div class="split-actions"><a class="btn btn-primary" href="products.html">Browse Products</a></div></div>`;
       return;
     }
 
