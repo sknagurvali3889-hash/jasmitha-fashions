@@ -559,15 +559,6 @@ const JFApp = (() => {
     return `<span class="price">${formatCurrency(product.price)}</span>`;
   }
 
-  function renderRatingSummary(product) {
-    const average = Number(product.averageRating || 0);
-    const count = Number(product.reviewCount || 0);
-    if (!count) {
-      return `<span class="rating-summary">No reviews yet</span>`;
-    }
-    return `<span class="rating-summary">${average.toFixed(1)} / 5 rating • ${count} review${count === 1 ? "" : "s"}</span>`;
-  }
-
   function stockLabel(product) {
     if (product.stockQty === undefined || product.stockQty === null) {
       return product.available ? '<span class="chip">In stock</span>' : '<span class="chip chip-muted">Unavailable</span>';
