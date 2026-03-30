@@ -140,6 +140,12 @@ button { border: 0; cursor: pointer; }
 .shop-logout-button {
   margin-left: 6px;
 }
+
+.mobile-account-logout {
+  display: none;
+  width: 100%;
+  margin-top: 16px;
+}
 .shop-mobile-bar,
 .shop-mobile-drawer {
   display: none;
@@ -1441,6 +1447,9 @@ button { border: 0; cursor: pointer; }
   }
   .header-actions #logoutButton {
     grid-column: span 2;
+  }
+  .mobile-account-logout {
+    display: inline-flex;
   }
   .shop-category-strip {
     gap: 12px;

@@ -18,6 +18,11 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.href = JFApp.pageUrl("login.html");
   });
 
+  document.getElementById("accountMobileLogoutButton").addEventListener("click", () => {
+    JFApp.clearUser();
+    window.location.href = JFApp.pageUrl("login.html");
+  });
+
   const accountForm = document.getElementById("accountForm");
   const otpForm = document.getElementById("accountOtpForm");
   const otpHint = document.getElementById("accountOtpHint");
