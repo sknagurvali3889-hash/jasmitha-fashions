@@ -25,9 +25,9 @@
           <a href="account.html">Account</a>
         </nav>
         <div class="header-actions">
-          <span class="btn btn-secondary">Hello, <span data-user-name>Guest</span></span>
-          <a class="btn btn-ghost" href="account.html">Wishlist (<span data-wishlist-count>0</span>)</a>
-          <a class="btn btn-secondary" href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+          <span class="btn btn-secondary shop-greeting">Hello, <span data-user-name>Guest</span></span>
+          <a class="btn btn-ghost" href="account.html">Wishlist <span class="count-pill">(<span data-wishlist-count>0</span>)</span></a>
+          <a class="btn btn-secondary" href="cart.html">Cart <span class="count-pill">(<span data-cart-count>0</span>)</span></a>
           <a class="btn btn-ghost hidden" data-admin-only href="admin.html">Admin</a>
           <button class="btn btn-primary" id="logoutButton" type="button">Logout</button>
         </div>
@@ -36,16 +36,33 @@
 
     <main>
       <section class="page-intro">
-        <div class="container">
-          <span class="section-kicker">Shop the edit</span>
-          <h1 class="page-title">Find your next signature look.</h1>
-          <p class="page-subtitle">Search by style, filter by category, size, or price, and add your favorite pieces straight to cart.</p>
+        <div class="container shop-hero">
+          <div class="shop-hero-copy">
+            <span class="section-kicker">Shop the edit</span>
+            <h1 class="page-title">A softer boutique feel for every scroll.</h1>
+            <p class="page-subtitle">Browse curated festive wear, save favorites, and discover elegant looks in a cleaner shopping space.</p>
+            <div class="shop-hero-links">
+              <a class="mini-link" href="account.html">Open Wishlist</a>
+              <a class="mini-link" href="cart.html">Open Cart</a>
+            </div>
+          </div>
+          <div class="shop-hero-card">
+            <div class="shop-hero-stat">
+              <strong data-cart-count>0</strong>
+              <span>Items in your cart</span>
+            </div>
+            <div class="shop-hero-stat">
+              <strong data-wishlist-count>0</strong>
+              <span>Saved styles</span>
+            </div>
+            <p>New arrivals, bridal pieces, and occasion edits all in one place.</p>
+          </div>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <div class="product-toolbar">
+          <div class="product-toolbar shop-toolbar-card">
             <input id="searchInput" class="input" type="search" placeholder="Search sarees, jewellery, kurtis, lehengas...">
             <select id="categoryFilter" class="select">
               <option value="">All categories</option>
