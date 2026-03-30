@@ -472,6 +472,47 @@ button { border: 0; cursor: pointer; }
 .shop-desktop-showcase {
   padding-top: 24px;
 }
+
+.products-page-intro {
+  padding: 34px 0 28px;
+  background: linear-gradient(135deg, rgba(224, 238, 225, 0.9) 0%, rgba(205, 235, 230, 0.82) 45%, rgba(252, 248, 241, 0.9) 100%);
+}
+
+.products-breadcrumb {
+  color: var(--brand-deep);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.products-breadcrumb span {
+  padding: 0 8px;
+  color: rgba(35, 26, 23, 0.46);
+}
+
+.products-page-title {
+  margin: 16px 0 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  color: #173427;
+}
+
+.products-page .shop-toolbar-card {
+  display: grid;
+  margin-top: 0;
+}
+
+.products-page .shop-filter-mobile-head {
+  display: none;
+}
+
+.products-page .shop-toolbar-meta {
+  margin-top: 16px;
+}
+
+.products-page .product-grid {
+  margin-top: 8px;
+}
 .shop-category-strip {
   display: flex;
   gap: 18px;
@@ -1283,6 +1324,23 @@ button { border: 0; cursor: pointer; }
     width: 38px;
     height: 38px;
     font-size: 1.25rem;
+  }
+  .products-page .shop-toolbar-card {
+    position: static;
+    inset: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .products-page .shop-filter-mobile-head {
+    display: none;
+  }
+  .products-page-intro {
+    padding: 24px 0 20px;
+  }
+  .products-page-title {
+    font-size: 2.2rem;
   }
   .header-actions [data-admin-only] {
     grid-column: span 2;

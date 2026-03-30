@@ -52,8 +52,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (event.target === mobileDrawer) toggleDrawer(false);
   });
 
-  searchButton?.addEventListener("click", () => toggleFilters(true));
-  desktopSearchButton?.addEventListener("click", () => toggleFilters(true));
+  const isCatalogPage = document.body.classList.contains("products-page");
+  if (isCatalogPage) {
+    searchButton?.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => inputs.search.focus(), 120);
+    });
+    desktopSearchButton?.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.getElementById("shopFilterToolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => inputs.search.focus(), 120);
+    });
+  } else {
+    searchButton?.addEventListener("click", () => toggleFilters(true));
+    desktopSearchButton?.addEventListener("click", () => toggleFilters(true));
+  }
   filterCloseButton?.addEventListener("click", () => toggleFilters(false));
 
   document.addEventListener("click", (event) => {

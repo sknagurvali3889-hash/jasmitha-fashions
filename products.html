@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20260330f">
 </head>
-<body>
+<body class="products-page">
   <div class="page-shell">
     <div class="shop-mobile-bar">
       <button class="mobile-icon-button shop-mobile-menu" id="shopMobileMenuToggle" type="button" aria-label="Open menu">&#9776;</button>
@@ -81,42 +81,15 @@
     </header>
 
     <main>
-      <section class="section shop-desktop-showcase">
-        <div class="container hero-grid">
-          <div class="hero-copy homepage-hero-copy">
-            <span class="eyebrow">Products</span>
-            <h1>Jasmitha Products</h1>
-            <p>Browse the full collection in one place, from sarees and occasion wear to jewellery and accessories.</p>
-            <div class="homepage-hero-links">
-              <a href="#best-sellers">Best Sellers</a>
-              <a href="#clothing">Clothing</a>
-              <a href="#accessories">Accessories</a>
-            </div>
-          </div>
-          <div class="hero-card homepage-hero-collage">
-            <article class="hero-collage-card hero-collage-card-tall">
-              <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80" alt="Boutique saree styling">
-            </article>
-            <article class="hero-collage-card hero-collage-card-wide">
-              <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1200&q=80" alt="Festive fashion collection">
-            </article>
-            <article class="hero-collage-card hero-collage-card-medium">
-              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Jewellery and ethnic styling">
-            </article>
-          </div>
+      <section class="products-page-intro">
+        <div class="container">
+          <div class="products-breadcrumb">Home <span>&rsaquo;</span> Products</div>
+          <h1 class="products-page-title">Products</h1>
         </div>
       </section>
 
-      <section class="section" id="clothing">
+      <section class="section products-page-catalog" id="productGridSection">
         <div class="container">
-          <div class="shop-category-strip">
-            <a class="shop-category-bubble" href="#" data-category-quick="Sarees"><span>S</span><strong>Sarees</strong></a>
-            <a class="shop-category-bubble" href="#" data-category-quick="Jewellery"><span>J</span><strong>Jewellery</strong></a>
-            <a class="shop-category-bubble" href="#" data-category-quick="Lehengas"><span>L</span><strong>Lehengas</strong></a>
-            <a class="shop-category-bubble" href="#" data-category-quick="Kurtis"><span>K</span><strong>Kurtis</strong></a>
-            <a class="shop-category-bubble" href="#" data-category-quick="Accessories"><span>A</span><strong>Accessories</strong></a>
-          </div>
-
           <div class="product-toolbar shop-toolbar-card" id="shopFilterToolbar">
             <div class="shop-filter-mobile-head">
               <strong>Search & Filters</strong>
@@ -169,7 +142,7 @@
 
           <div id="productGrid" class="product-grid"></div>
 
-          <div class="pagination-bar" id="best-sellers">
+          <div class="pagination-bar">
             <div>
               <div id="pageInfo" class="result-count"></div>
               <div id="paginationSummary" class="product-meta"></div>
