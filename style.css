@@ -53,20 +53,51 @@ button { border: 0; cursor: pointer; }
   min-height: 88px;
 }
 
-.brand { display: inline-flex; flex-direction: column; gap: 2px; }
+.brand {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0 8px 18px;
+  transition: transform 0.22s ease;
+}
+.brand::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(216, 180, 154, 0.1), rgba(216, 180, 154, 0.95), rgba(216, 180, 154, 0.2));
+}
 .brand-mark {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-size: clamp(2.2rem, 4vw, 3.15rem);
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #f7f0e7;
-  line-height: 0.9;
+  line-height: 0.88;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
 }
 .brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  font-weight: 700;
+  letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: rgba(247, 240, 231, 0.72);
+  color: rgba(247, 240, 231, 0.76);
+}
+.brand-tag::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(216, 180, 154, 0.92), rgba(216, 180, 154, 0.16));
+}
+.brand:hover {
+  transform: translateY(-1px);
 }
 
 .top-nav, .header-actions {
@@ -164,11 +195,32 @@ button { border: 0; cursor: pointer; }
 }
 
 .shop-mobile-brand {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.45rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   color: var(--brand-deep);
   text-align: center;
   line-height: 0.95;
+}
+
+.shop-mobile-brand .brand-mark {
+  font-size: 1.6rem;
+  letter-spacing: 0.09em;
+  color: var(--brand-deep);
+  text-shadow: none;
+}
+
+.shop-mobile-brand .brand-tag {
+  gap: 8px;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  color: rgba(95, 52, 41, 0.72);
+}
+
+.shop-mobile-brand .brand-tag::before {
+  width: 20px;
+  background: linear-gradient(90deg, rgba(143, 74, 56, 0.8), rgba(143, 74, 56, 0.14));
 }
 
 .shop-mobile-actions {
