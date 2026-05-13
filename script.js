@@ -176,10 +176,10 @@ const JFApp = (() => {
               <div class="boutique-brand-seal">JF</div>
               <div>
                 <div class="brand-mark">Jasmitha</div>
-                <div class="brand-tag">Fashions Boutique</div>
+                            <div class="brand-tag">Fashions</div>
               </div>
             </div>
-            <p>Welcome to Jasmitha Fashions, where festive style meets graceful everyday elegance and every piece is chosen with a boutique touch.</p>
+                    <p>Welcome to Jasmitha Fashions, where festive style meets graceful everyday elegance and every piece is chosen with care.</p>
           </div>
           <div class="boutique-footer-sections">
             <details class="boutique-footer-section">
@@ -210,7 +210,7 @@ const JFApp = (() => {
           </div>
           <div class="boutique-footer-meta">
             <span>Copyright © Jasmitha Fashions | 2026</span>
-            <span>Designed for a graceful boutique shopping experience.</span>
+                    <span>Designed for a graceful shopping experience.</span>
           </div>
         </div>
       </div>

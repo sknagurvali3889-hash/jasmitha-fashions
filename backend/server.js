@@ -231,7 +231,7 @@ const storefrontSchema = new mongoose.Schema(
     heroSubtitle: {
       type: String,
       trim: true,
-      default: "Start from your home page, explore boutique collections, and then open Products when you want the full shopping catalog."
+      default: "Start from your home page, explore the collections, and then open Products when you want the full shopping catalog."
     },
     heroPrimaryLabel: { type: String, trim: true, default: "Open Products" },
     heroPrimaryHref: { type: String, trim: true, default: "products.html" },
@@ -447,7 +447,7 @@ function defaultStorefrontSettings() {
   return {
     heroEyebrow: "Welcome back",
     heroTitle: "Jasmitha Designers",
-    heroSubtitle: "Start from your home page, explore boutique collections, and then open Products when you want the full shopping catalog.",
+  heroSubtitle: "Start from your home page, explore the collections, and then open Products when you want the full shopping catalog.",
     heroPrimaryLabel: "Open Products",
     heroPrimaryHref: "products.html",
     heroSecondaryLabel: "My Account",
